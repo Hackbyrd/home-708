@@ -32,12 +32,13 @@ import {
   makeMaterials,
   makeSeasons,
 } from './legacy.js';
-import { AdaptiveQuality, applyQuality } from './quality.js';
+import { AdaptiveQuality, CONSTRAINED_LIMITS, applyQuality, detectConstrainedDevice } from './quality.js';
 import {
   createPbrEnvironmentHook,
   createProductionPipeline,
   type ProductionPipeline,
 } from './pbr.js';
+import { mergeHouseGeometry, type MergeReport } from './merge.js';
 import { disposeObjectTree } from './resources.js';
 import type {
   EditorController,
@@ -76,6 +77,8 @@ export class SceneController {
 
   private readonly container: HTMLElement;
   private readonly win: Window;
+  /** Phones and tablets get hard pixel-ratio and shadow-map ceilings. */
+  readonly constrained: boolean;
   private readonly sun = new DirectionalLight(0xfff2dd, 1.25);
   private readonly hemisphere = new HemisphereLight(0xd6e4ee, 0xa8a49a, 0.34);
   private readonly ambient = new AmbientLight(0xfff4e4, 0.12);
@@ -89,6 +92,8 @@ export class SceneController {
   private readonly layers: Record<SceneLayer, Object3D>;
   private readonly renderPipeline: SceneControllerOptions['renderPipeline'];
   private readonly productionPipeline: ProductionPipeline | null;
+  /** How far the static-geometry merge reduced the mesh count. */
+  readonly mergeReport: MergeReport;
   private animationFrame: number | null = null;
   private disposed = false;
   private elapsed = 0;
@@ -98,6 +103,23 @@ export class SceneController {
   private debugInstalled = false;
   private audioEnabled = false;
   private activeAudioMode: 'off' | 'lobby' | 'xmas' | 'halloween' = 'off';
+  // Mobile browsers drop the WebGL context under memory pressure. Stop the
+  // loop so nothing draws to a dead context, tell the UI, and resume when the
+  // browser hands the context back (three.js re-uploads GPU resources itself).
+  private readonly onContextLost = (event: Event): void => {
+    event.preventDefault();
+    this.stop();
+    this.emit('error', {
+      message: 'The browser paused the 3D view to free graphics memory. Try the Smooth graphics preset if this keeps happening.',
+      recoverable: true,
+    });
+  };
+  private readonly onContextRestored = (): void => {
+    if (this.disposed) return;
+    this.applyQuality();
+    this.resize();
+    this.start();
+  };
   private readonly onAudioUnlock = (): void => {
     if (!this.audioEnabled) return;
     const holiday = this.state.xmas || this.state.halloween;
@@ -116,6 +138,7 @@ export class SceneController {
     this.win = win;
 
     const quality = options.quality ?? 'balanced';
+    this.constrained = options.constrained ?? detectConstrainedDevice(win);
     this.productionPipeline = options.renderPipeline ? null : createProductionPipeline(quality);
     this.renderPipeline = options.renderPipeline ?? this.productionPipeline!.render;
     this.state = {
@@ -131,15 +154,22 @@ export class SceneController {
       quality,
     };
 
+    // Multisampling only helps the direct-render Smooth preset; the composer
+    // presets draw through their own targets. On constrained devices it is
+    // skipped entirely: the multisampled backbuffer alone costs tens of
+    // megabytes at phone pixel densities.
+    const antialias = options.antialias ?? !this.constrained;
     this.renderer = options.rendererFactory?.({
-      antialias: options.antialias ?? quality !== 'low',
+      antialias,
       alpha: options.alpha ?? false,
       powerPreference: 'high-performance',
     }) ?? new WebGLRenderer({
-      antialias: options.antialias ?? quality !== 'low',
+      antialias,
       alpha: options.alpha ?? false,
       powerPreference: 'high-performance',
     });
+    this.renderer.domElement.addEventListener('webglcontextlost', this.onContextLost);
+    this.renderer.domElement.addEventListener('webglcontextrestored', this.onContextRestored);
     this.renderer.outputColorSpace = SRGBColorSpace;
     this.renderer.toneMapping = ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 0.78;
@@ -161,6 +191,7 @@ export class SceneController {
 
     this.configureLights();
     this.constructWorld();
+    this.mergeReport = options.mergeGeometry === false ? { before: 0, after: 0 } : mergeHouseGeometry(this.house);
     this.layers = {
       house: this.world,
       roof: this.house.roof,
@@ -629,6 +660,7 @@ export class SceneController {
       furniture: this.furniture,
       editor: this.editor,
       getState: () => this.getState(),
+      getMergeReport: () => ({ ...this.mergeReport }),
       getAudioMode: () => this.activeAudioMode,
       stop: () => this.stop(),
       renderOnce: () => this.tick(0),
@@ -664,6 +696,8 @@ export class SceneController {
     this.productionPipeline?.dispose();
     disposeObjectTree(this.world);
     disposeObjectTree(this.landscape.sky);
+    this.renderer.domElement.removeEventListener('webglcontextlost', this.onContextLost);
+    this.renderer.domElement.removeEventListener('webglcontextrestored', this.onContextRestored);
     this.renderer.dispose();
     this.renderer.domElement.remove();
     if (this.debugInstalled) delete (this.win as unknown as Record<string, unknown>).CH;
@@ -804,6 +838,7 @@ export class SceneController {
       this.state.quality,
       this.adaptiveScale,
       this.win.devicePixelRatio,
+      this.constrained ? CONSTRAINED_LIMITS : undefined,
     );
   }
 

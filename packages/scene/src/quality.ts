@@ -42,16 +42,61 @@ export const QUALITY_PROFILES: Readonly<Record<QualityPreset, QualityProfile>> =
   },
 };
 
+/**
+ * Hard ceilings applied on top of any preset for phones, tablets and other
+ * memory-constrained devices. Mobile browsers reclaim the WebGL context long
+ * before a desktop GPU would, and a 4096-pixel shadow map plus a 2x-resolution
+ * post-processing chain is most of that budget on its own.
+ */
+export interface QualityLimits {
+  maxPixelRatio: number;
+  shadowMapSize: number;
+}
+
+export const CONSTRAINED_LIMITS: Readonly<QualityLimits> = {
+  maxPixelRatio: 1.5,
+  shadowMapSize: 2048,
+};
+
+type DeviceWindow = {
+  matchMedia?: (query: string) => { matches: boolean };
+  screen?: { width?: number; height?: number };
+  navigator?: {
+    userAgent?: string;
+    platform?: string;
+    maxTouchPoints?: number;
+    deviceMemory?: number;
+  };
+};
+
+/** True for phones, tablets and devices reporting 4 GB of memory or less. */
+export function detectConstrainedDevice(win: DeviceWindow): boolean {
+  const nav = win.navigator ?? {};
+  const coarse = win.matchMedia?.('(pointer: coarse)')?.matches ?? false;
+  const shortSide = Math.min(win.screen?.width ?? Infinity, win.screen?.height ?? Infinity);
+  const touchPhone = coarse && shortSide < 1024;
+  const lowMemory = typeof nav.deviceMemory === 'number' && nav.deviceMemory <= 4;
+  const appleTouch = /iPhone|iPad|iPod/.test(nav.userAgent ?? '')
+    || (nav.platform === 'MacIntel' && (nav.maxTouchPoints ?? 0) > 1);
+  return touchPhone || lowMemory || appleTouch;
+}
+
 export function resolvePixelRatio(
   preset: QualityPreset,
   devicePixelRatio = 1,
   adaptiveScale = 1,
+  limits?: QualityLimits,
 ): number {
   const profile = QUALITY_PROFILES[preset];
+  const maxPixelRatio = Math.min(profile.maxPixelRatio, limits?.maxPixelRatio ?? Infinity);
   return Math.max(
-    profile.minPixelRatio,
-    Math.min(profile.maxPixelRatio, devicePixelRatio * adaptiveScale),
+    Math.min(profile.minPixelRatio, maxPixelRatio),
+    Math.min(maxPixelRatio, devicePixelRatio * adaptiveScale),
   );
+}
+
+export function resolveShadowMapSize(preset: QualityPreset, limits?: QualityLimits): number {
+  return Math.min(QUALITY_PROFILES[preset].shadowMapSize, limits?.shadowMapSize ?? Infinity);
 }
 
 export function applyQuality(
@@ -60,15 +105,17 @@ export function applyQuality(
   preset: QualityPreset,
   adaptiveScale = 1,
   devicePixelRatio = globalThis.devicePixelRatio ?? 1,
+  limits?: QualityLimits,
 ): number {
   const profile = QUALITY_PROFILES[preset];
-  const ratio = resolvePixelRatio(preset, devicePixelRatio, adaptiveScale);
+  const ratio = resolvePixelRatio(preset, devicePixelRatio, adaptiveScale, limits);
+  const shadowMapSize = resolveShadowMapSize(preset, limits);
   renderer.setPixelRatio(ratio);
   renderer.shadowMap.enabled = profile.shadows;
   renderer.shadowMap.type = profile.softShadows ? PCFSoftShadowMap : PCFShadowMap;
   sun.castShadow = profile.shadows;
-  if (sun.shadow.mapSize.x !== profile.shadowMapSize) {
-    sun.shadow.mapSize.set(profile.shadowMapSize, profile.shadowMapSize);
+  if (sun.shadow.mapSize.x !== shadowMapSize) {
+    sun.shadow.mapSize.set(shadowMapSize, shadowMapSize);
     sun.shadow.map?.dispose();
     sun.shadow.map = null;
   }

@@ -168,7 +168,8 @@ export function makeEditor({ scene, camera, renderer, orbit, H, M, K, BASE, getF
       if (!o.isMesh || !o.material) return;
       const name = matNames.get(o.material);
       if (name && EXCLUDE.has(name)) return;
-      counts.set(o.material, (counts.get(o.material) || 0) + 1);
+      // merged pieces count every authored part so slot choice matches the unmerged model
+      counts.set(o.material, (counts.get(o.material) || 0) + (o.userData.mergedCount || 1));
     });
     const sorted = [...counts.entries()].sort((a, b) => b[1] - a[1]);
     const slots = { p: sorted[0]?.[0] || null, a: sorted[1]?.[0] || null };
@@ -503,15 +504,21 @@ export function makeEditor({ scene, camera, renderer, orbit, H, M, K, BASE, getF
     const srcMat = M[srcName];
     group.traverse(o => {
       if (!o.isMesh || o.userData.paint || o.material !== srcMat) return;
-      const p = o.geometry?.parameters;
-      if (!p || p.width == null || p.height == null) return;
-      const coat = new THREE.Mesh(
-        new THREE.PlaneGeometry(p.width, p.height),
-        new THREE.MeshStandardMaterial({ color: PAINT_HEX[paintKey] ?? 0xffffff, roughness: 0.93, side: THREE.DoubleSide }),
-      );
-      coat.position.z = side * ((p.depth ?? 0.4) / 2 + 0.02);
-      coat.userData.paint = true;
-      o.add(coat);
+      // a merged wall mesh remembers every authored segment; an unmerged one is its own segment
+      const segments = o.userData.segments || [{ offset: [0, 0, 0], quaternion: [0, 0, 0, 1], parameters: o.geometry?.parameters }];
+      for (const seg of segments) {
+        const p = seg.parameters;
+        if (!p || p.width == null || p.height == null) continue;
+        const coat = new THREE.Mesh(
+          new THREE.PlaneGeometry(p.width, p.height),
+          new THREE.MeshStandardMaterial({ color: PAINT_HEX[paintKey] ?? 0xffffff, roughness: 0.93, side: THREE.DoubleSide }),
+        );
+        coat.quaternion.fromArray(seg.quaternion);
+        coat.position.fromArray(seg.offset)
+          .add(new THREE.Vector3(0, 0, side * ((p.depth ?? 0.4) / 2 + 0.02)).applyQuaternion(coat.quaternion));
+        coat.userData.paint = true;
+        o.add(coat);
+      }
     });
   }
   function applyWallPaints() {

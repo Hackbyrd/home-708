@@ -118,6 +118,7 @@ export interface SceneEventMap {
   ui: Record<string, unknown>;
   resize: { width: number; height: number; pixelRatio: number };
   frame: { deltaSeconds: number; elapsedSeconds: number };
+  error: { message: string; recoverable: boolean };
   dispose: undefined;
 }
 
@@ -138,6 +139,10 @@ export type RenderPipeline = (context: {
 export interface SceneControllerOptions {
   container: HTMLElement;
   quality?: QualityPreset;
+  /** Force or disable the mobile memory ceilings; detected from the window when omitted. */
+  constrained?: boolean;
+  /** Set false to keep every authored mesh separate (slower; useful when debugging geometry). */
+  mergeGeometry?: boolean;
   autoStart?: boolean;
   editor?: boolean;
   antialias?: boolean;
@@ -164,6 +169,7 @@ export interface SceneDebugApi {
   readonly furniture: FurnitureKit;
   readonly editor: EditorController | null;
   getState(): SceneState;
+  getMergeReport(): { before: number; after: number };
   getAudioMode(): 'off' | 'lobby' | 'xmas' | 'halloween';
   stop(): void;
   renderOnce(): void;

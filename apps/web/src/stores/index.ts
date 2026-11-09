@@ -1,4 +1,5 @@
 import { defineStore } from 'pinia'
+import { defaultQualityPreset } from '../device'
 import { ref, watch } from 'vue'
 import type {
   Floor,
@@ -85,7 +86,7 @@ export const useGraphicsStore = defineStore('graphics', () => {
   const furniture = ref(true)
   const spiral = ref(true)
   const garageOpen = ref(false)
-  const quality = ref<'low' | 'balanced' | 'high'>('high')
+  const quality = ref<'low' | 'balanced' | 'high'>(defaultQualityPreset())
   return { labels, furniture, spiral, garageOpen, quality }
 })
 

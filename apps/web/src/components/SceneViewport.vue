@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { createSceneController } from '../scene/adapter'
+import { useGraphicsStore } from '../stores'
 import type { SceneControllerLike } from '../types'
 
 const emit = defineEmits<{
@@ -12,6 +13,7 @@ const emit = defineEmits<{
   layoutChange: [payload: unknown]
 }>()
 
+const graphics = useGraphicsStore()
 const host = ref<HTMLElement>()
 let controller: SceneControllerLike | null = null
 let observer: ResizeObserver | null = null
@@ -24,7 +26,7 @@ onMounted(async () => {
       heading: (payload) => emit('heading', payload),
       layoutChange: (payload) => emit('layoutChange', payload),
       error: (payload) => emit('error', payload instanceof Error ? payload : new Error(String(payload))),
-    })
+    }, { quality: graphics.quality })
     observer = new ResizeObserver(() => controller?.resize())
     observer.observe(host.value!)
     emit('ready', controller)

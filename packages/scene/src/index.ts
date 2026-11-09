@@ -44,3 +44,5 @@ export {
 } from './pbr.js';
 export { ObjectPool, createInstances, disposeObjectTree } from './resources.js';
 export type * from './types.js';
+export { mergeHouseGeometry, mergeStaticMeshes } from './merge.js';
+export type { MergeOptions, MergeReport, MergedSegment } from './merge.js';

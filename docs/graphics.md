@@ -23,11 +23,26 @@ The reference reconstruction is documented in [reference-reconstruction.md](refe
   Switched-off evening fixtures are excluded from daytime light calculations.
   Composer dimensions follow the renderer's effective pixel ratio; all passes
   release their GPU resources when switching presets or disposing the scene.
+- `packages/scene/src/merge.ts` folds the authored house into far fewer draw
+  calls once it is built. Static meshes that share a material are merged per
+  level, ceiling, roof, site, stair flight and wall group, and each furniture
+  piece is merged per material as its factory creates it. Floor picks, garage
+  doors, chimney smoke, the modular sofa, transparent glass, mirrored pieces and
+  instanced foliage stay separate. Merged wall meshes record every original
+  segment's offset and size so per-side wall paint still coats each segment,
+  and merged furniture meshes carry the number of parts they replaced so the
+  editor's finish slots are chosen as before. The debug API reports the result
+  through `getMergeReport()`, and `mergeGeometry: false` keeps every mesh for
+  geometry debugging.
 
 The Graphics selector offers Smooth (direct rendering, no shadows), Balanced
 (2048-pixel shadows, bloom and FXAA), and Detailed (4096-pixel shadows, SSAO,
-bloom and FXAA). Detailed is the default. Adaptive resolution continues
-to reduce pixel density under load. Detailed costs more GPU time, especially
+bloom and FXAA). Balanced is the default on desktops; phones, tablets and
+devices reporting 4 GB of memory or less start on Smooth and cap every preset
+at a 1.5 pixel ratio and 2048-pixel shadows, with no multisampled backbuffer.
+A lost WebGL context stops the loop, surfaces the error overlay, and resumes
+when the browser restores it. Adaptive resolution continues to reduce pixel
+density under load. Detailed costs more GPU time, especially
 on a high-density display. All modes share the enhanced geometry and materials.
 
 No remote models, textures or new runtime dependencies are needed. Mirrors use

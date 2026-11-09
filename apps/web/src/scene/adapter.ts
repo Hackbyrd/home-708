@@ -2,6 +2,7 @@ import type {
   CatalogItem,
   Floor,
   LayoutDocument,
+  QualityPreset,
   SceneControllerLike,
   SceneTime,
   Season,
@@ -84,25 +85,27 @@ export async function loadSceneExports() {
 export async function createSceneController(
   container: HTMLElement,
   events: Record<string, (payload: unknown) => void>,
+  options: { quality?: QualityPreset } = {},
 ): Promise<SceneControllerLike> {
   const { module } = await loadSceneExports()
   const Factory = module.SceneController ?? module.default
   const debug = import.meta.env.DEV
+  const quality = options.quality
   let raw: LooseController
 
   if (typeof Factory === 'function') {
     try {
-      raw = new Factory({ container, canvas: container.querySelector('canvas'), on: events, debug })
+      raw = new Factory({ container, canvas: container.querySelector('canvas'), on: events, debug, quality })
     } catch (objectSignatureError) {
       try {
-        raw = new Factory(container, { canvas: container.querySelector('canvas'), on: events, debug })
+        raw = new Factory(container, { canvas: container.querySelector('canvas'), on: events, debug, quality })
       } catch {
         if (typeof module.createSceneController !== 'function') throw objectSignatureError
-        raw = await module.createSceneController({ container, on: events, debug })
+        raw = await module.createSceneController({ container, on: events, debug, quality })
       }
     }
   } else if (typeof module.createSceneController === 'function') {
-    raw = await module.createSceneController({ container, on: events, debug })
+    raw = await module.createSceneController({ container, on: events, debug, quality })
   } else {
     throw new Error('@city-home/scene does not export SceneController or createSceneController')
   }
@@ -140,6 +143,12 @@ export async function createSceneController(
     }
     if ('room' in event) events.room?.(event.room)
     if ('layout' in event) events.layoutChange?.(event.layout)
+  })
+  on('error', (payload) => {
+    const message = payload && typeof payload === 'object' && 'message' in payload
+      ? String((payload as { message: unknown }).message)
+      : 'The 3D view stopped unexpectedly.'
+    events.error?.(new Error(message))
   })
   on('frame', () => {
     const camera = raw.camera

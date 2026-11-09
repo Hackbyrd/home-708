@@ -9,6 +9,7 @@ import type {
   Season,
   SeasonsController,
 } from './types.js';
+import { mergeStaticMeshes } from './merge.js';
 
 // These modules remain the procedural source of truth. Vite bundles them into
 // the package build; the casts form the typed boundary around the legacy JS.
@@ -35,12 +36,15 @@ export function makeFurnitureKit(materials: MaterialKit): FurnitureKit {
   const kit = legacyMakeFurnitureKit(materials) as FurnitureKit;
 
   // The legacy factory stamps kinds before several late factories are added.
-  // Re-wrap every factory here so every package-created piece is identifiable.
+  // Re-wrap every factory here so every package-created piece is identifiable,
+  // and fold each piece's static parts into one mesh per material. The modular
+  // sofa keeps its parts separate because the editor appends and removes them.
   for (const [kind, factory] of Object.entries(kit)) {
     const typedFactory = factory as FurnitureFactory;
     kit[kind] = (...args: unknown[]) => {
       const item = typedFactory(...args);
       item.userData.kind = kind;
+      if (kind !== 'modSofa') mergeStaticMeshes(item);
       return item;
     };
   }

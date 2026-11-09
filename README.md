@@ -58,7 +58,9 @@ until their renders are regenerated per `docs/render-audit.md`; flip a room's
 ## Quality checks
 
 The View section includes Smooth, Balanced and Detailed graphics presets.
-Balanced is the default; Detailed adds finer shadows and ambient occlusion.
+Balanced is the default on desktops and Smooth on phones, tablets and other
+memory-constrained devices, which also cap the pixel ratio at 1.5 and shadows
+at 2048 pixels in every preset. Detailed adds finer shadows and ambient occlusion.
 See [graphics implementation](docs/graphics.md) for materials, geometry and rendering details.
 
 ```sh
