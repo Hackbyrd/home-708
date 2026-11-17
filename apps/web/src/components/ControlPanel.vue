@@ -126,6 +126,7 @@ function chooseFile(event: Event) {
       <h2>Reference</h2>
       <button class="wide-button reference-button" :class="{ active: ui.referenceOpen }" @click="ui.referenceOpen = !ui.referenceOpen">▣ Photos, blueprint &amp; video</button>
       <a class="wide-button renders-button" href="./renders.html" target="_blank" rel="noopener" aria-label="Renders — opens in a new tab">✦ Renders <span aria-hidden="true">↗</span></a>
+      <a class="wide-button renders-button" href="./remodeling-plan.html" target="_blank" rel="noopener" aria-label="Remodeling — opens in a new tab">⚒ Remodeling <span aria-hidden="true">↗</span></a>
     </section>
 
     <section>

@@ -1,6 +1,6 @@
 {
   "name": "home-708",
-  "version": "2.0.13",
+  "version": "2.0.14",
   "private": true,
   "description": "Production 3D digital twin and interior layout editor",
   "type": "module",
@@ -29,6 +29,8 @@
     "build:interior-guide": "node scripts/build-interior-design-guide.mjs && node scripts/build-house-design-review.mjs && node scripts/build-room-design-book.mjs && node scripts/build-design-library.mjs",
     "build:mineral-budget": "node scripts/build-mineral-budget.mjs",
     "build:move-in-plan": "node scripts/build-mineral-roadmap.mjs",
+    "build:remodeling-plan": "node scripts/build-remodeling-plan.mjs",
+    "import:remodeling-products": "node scripts/import-remodeling-products.mjs",
     "build:rh-consultation": "node scripts/prepare-rh-house-consultation.mjs && node scripts/sync-rh-furniture-generations.mjs && python3 scripts/build-rh-house-consultation.py",
     "build:collected-value": "python3 scripts/build-collected-value-consultation.py",
     "build:collected-mineral": "node scripts/build-collected-mineral.mjs && node scripts/build-design-library.mjs"

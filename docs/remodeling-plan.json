@@ -1,0 +1,1359 @@
+{
+  "version": "RP-01",
+  "updated": "2026-11-15",
+  "title": "Remodeling",
+  "headline": "Open the walls once.",
+  "headlineEm": "Buy the devices as money comes in.",
+  "lead": "Everything for the house before furniture, in the order that keeps the walls and ceilings from being opened twice.",
+  "source": {
+    "title": "708 Steinbeck To-Do List (Before Furniture)",
+    "url": "https://claude.ai/artifact/Pac5DriWrcQDaq85Vmz9Sm"
+  },
+  "dates": [
+    {
+      "label": "Possession, house vacant",
+      "value": "November 3, 2026"
+    },
+    {
+      "label": "Wolf and Sub-Zero package offer ends",
+      "value": "December 31, 2026"
+    },
+    {
+      "label": "Walls closed, finishes start",
+      "value": "Spring 2027",
+      "note": "proposed"
+    },
+    {
+      "label": "Move in",
+      "value": "Summer 2027",
+      "emphasis": true
+    }
+  ],
+  "priorities": [
+    {
+      "id": "walls-open",
+      "label": "Before walls close",
+      "short": "Walls open",
+      "description": "Wire, pipe, conduit and backing. Cheap now, expensive forever after."
+    },
+    {
+      "id": "before-move-in",
+      "label": "Before move-in",
+      "short": "Move-in",
+      "description": "Structure, floors, baths, kitchen and the devices the family needs on day one."
+    },
+    {
+      "id": "later",
+      "label": "Later, as funds come in",
+      "short": "Later",
+      "description": "Pre-wired and ready. Buy when the budget allows."
+    }
+  ],
+  "phases": [
+    {
+      "id": "plan",
+      "number": 0,
+      "title": "Plan and hire",
+      "window": "Nov to Dec 2026",
+      "start": "2026-11-03",
+      "end": "2026-12-31",
+      "priority": "walls-open",
+      "summary": "One design, one wiring plan and one phasing plan before anyone opens a wall. Lock the appliance package while the December offer runs.",
+      "tasks": [
+        {
+          "id": "hire-designer",
+          "text": "Hire an interior designer for finishes and layout, and get one design and phasing plan for the whole house so every phase fits together",
+          "priority": "walls-open"
+        },
+        {
+          "id": "hire-lv",
+          "text": "Hire a low-voltage or audio-video installer for the wiring plan and a walkthrough before drywall closes (Bethesda Systems, SWAT A/V or Gramophone are nearby)",
+          "priority": "walls-open"
+        },
+        {
+          "id": "gc-license",
+          "text": "Confirm the general contractor is licensed and insured for electrical work in Maryland, pulls permits and will follow the written wiring plan",
+          "priority": "walls-open"
+        },
+        {
+          "id": "confirm-optional",
+          "text": "Confirm which optional items in the floor plan are actually built (wet bars, spiral stairs, elevator, built-ins) before the contractor finalizes the scope",
+          "priority": "walls-open"
+        },
+        {
+          "id": "bundle-quote",
+          "text": "Get one bundled quote on the Sub-Zero, Wolf and Cove pieces; the offer (three extra years of protection or a rebate up to $2,500 on a qualifying package) runs through December 31",
+          "priority": "walls-open",
+          "products": [
+            "rangetop",
+            "double-oven",
+            "hood",
+            "refrigerator",
+            "dishwasher"
+          ]
+        },
+        {
+          "id": "prewire-devices-later",
+          "text": "Pre-wire everything now and buy the devices later as funds come in",
+          "priority": "walls-open"
+        }
+      ]
+    },
+    {
+      "id": "walls",
+      "number": 1,
+      "title": "Before the walls close",
+      "window": "Jan to Feb 2027",
+      "start": "2027-01-05",
+      "end": "2027-02-27",
+      "priority": "walls-open",
+      "summary": "Run all of this in one pass while walls and ceilings are open. The devices can come later, but the wire, pipe and conduit cannot be added cheaply afterward.",
+      "tasks": [
+        {
+          "id": "wiring-plan",
+          "text": "Have the low-voltage installer draw one wiring plan with every location marked on the floor plan, and give it to the general contractor",
+          "priority": "walls-open",
+          "products": [
+            "wiring"
+          ]
+        },
+        {
+          "id": "speaker-wire",
+          "text": "Speaker wire to every planned Sonos spot on all four levels, home-run to one equipment closet, coiled and labeled",
+          "priority": "walls-open",
+          "products": [
+            "wiring",
+            "ceiling-speaker"
+          ]
+        },
+        {
+          "id": "speaker-wire-outdoor",
+          "text": "Speaker wire to the outdoor terraces (outdoor living, outdoor dining, main-level terrace)",
+          "priority": "walls-open",
+          "products": [
+            "outdoor-speaker"
+          ]
+        },
+        {
+          "id": "network-cable",
+          "text": "Cat6A Ethernet across the entire house: two runs to every TV spot, one to every room, ceiling spots for the access points, all home-run to the equipment closet (Cat6A is the \"6E\" grade; it carries 10 gigabit and power over Ethernet)",
+          "priority": "walls-open",
+          "products": [
+            "wiring",
+            "network"
+          ]
+        },
+        {
+          "id": "camera-wiring",
+          "text": "Camera wiring: a Cat6A run with power over Ethernet to every camera spot inside and outside, marked on the floor plan before drywall",
+          "priority": "walls-open",
+          "products": [
+            "camera",
+            "wiring"
+          ]
+        },
+        {
+          "id": "doorbell-wiring",
+          "text": "Doorbell wiring: power and a Cat6A run at both entry doors for the video doorbell and the smart lock",
+          "priority": "walls-open",
+          "products": [
+            "doorbell",
+            "smart-lock"
+          ]
+        },
+        {
+          "id": "display-wiring",
+          "text": "Apple Home wall displays: Ethernet and power in the same wall box at every display spot, one per room, so each display is wired for both at once",
+          "priority": "walls-open",
+          "products": [
+            "wall-display",
+            "wiring"
+          ]
+        },
+        {
+          "id": "neutral-wire",
+          "text": "Neutral wire in every light switch box so smart dimmers can go in later",
+          "priority": "walls-open",
+          "products": [
+            "lighting-control"
+          ]
+        },
+        {
+          "id": "shade-power",
+          "text": "Power or low-voltage feed at the top of every window for motorized shades and drapes",
+          "priority": "walls-open",
+          "products": [
+            "shades",
+            "drapery"
+          ]
+        },
+        {
+          "id": "tv-backing",
+          "text": "Wood backing in walls behind all 6 TVs, wall-mounted displays and any built-in speakers",
+          "priority": "walls-open",
+          "products": [
+            "tv"
+          ]
+        },
+        {
+          "id": "equipment-closet",
+          "text": "Equipment closet with power, ventilation and network for amps, the lighting bridge and the network rack",
+          "priority": "walls-open",
+          "products": [
+            "rack",
+            "amp"
+          ]
+        },
+        {
+          "id": "heated-floor-wire",
+          "text": "Wiring for heated floors (owner's bath and the upper-level bathrooms)",
+          "priority": "walls-open",
+          "products": [
+            "heated-floor"
+          ]
+        },
+        {
+          "id": "ev-circuits",
+          "text": "Two dedicated 240-volt circuits and conduit for the two EV chargers",
+          "priority": "walls-open",
+          "products": [
+            "ev-charger"
+          ]
+        },
+        {
+          "id": "panel-check",
+          "text": "Electrician checks panel size and whether an upgrade or load sharing is needed (EV chargers, backup power, ovens, heated floors)",
+          "priority": "walls-open",
+          "products": [
+            "panel"
+          ]
+        },
+        {
+          "id": "backup-space",
+          "text": "Space and wiring for backup power: Tesla Powerwall or a gas generator",
+          "priority": "walls-open",
+          "products": [
+            "backup-power"
+          ]
+        },
+        {
+          "id": "tesla-wiring",
+          "text": "Explore Tesla Powerwall plus Tesla solar panels: run the wiring, conduit and panel space for both now, so the hardware can be added without reopening anything",
+          "priority": "walls-open",
+          "products": [
+            "backup-power",
+            "solar",
+            "panel"
+          ]
+        },
+        {
+          "id": "solar-conduit",
+          "text": "Conduit from the electrical panel area to the roof, so solar stays possible",
+          "priority": "walls-open",
+          "products": [
+            "solar"
+          ]
+        },
+        {
+          "id": "pot-filler-line",
+          "text": "Pot filler water line behind the cooktop",
+          "priority": "walls-open",
+          "products": [
+            "pot-filler"
+          ]
+        },
+        {
+          "id": "ice-maker-plumbing",
+          "text": "Water and drain for the ice maker",
+          "priority": "walls-open",
+          "products": [
+            "ice-maker"
+          ]
+        },
+        {
+          "id": "disposal-hookups",
+          "text": "Outlet and drain hookup under every kitchen and wet bar sink for garbage disposals",
+          "priority": "walls-open",
+          "products": [
+            "disposal"
+          ]
+        },
+        {
+          "id": "water-tap-roughin",
+          "text": "Instant hot and cold drinking-water tap at the kitchen, the owner's wet bar and the penthouse wet bar: a dedicated outlet under each counter for the heater tank and chiller, a filtered cold feed, a drain, and cabinet space for the tanks",
+          "priority": "walls-open",
+          "products": [
+            "water-tap",
+            "water-filtration"
+          ]
+        },
+        {
+          "id": "cabinet-light-feed",
+          "text": "Lights in every cabinet and drawer: one low-voltage wiring run to the kitchen, butler's pantry and both wet bars for hardwired lights that switch on when opened; cabinet maker and electrician plan the driver location together before cabinets go in",
+          "priority": "walls-open",
+          "products": [
+            "cabinet-lighting"
+          ]
+        },
+        {
+          "id": "water-filtration-plumbing",
+          "text": "Full whole-house water filtration: location and plumbing at the point where water enters the house, so every tap on all four levels is filtered",
+          "priority": "walls-open",
+          "products": [
+            "water-filtration"
+          ]
+        },
+        {
+          "id": "terrace-gas",
+          "text": "Gas and power to the terraces for a built-in grill or outdoor fridge",
+          "priority": "walls-open"
+        },
+        {
+          "id": "makeup-air",
+          "text": "Makeup air for the kitchen hood (needed above 400 cubic feet per minute); contractor to confirm code",
+          "priority": "walls-open",
+          "products": [
+            "makeup-air",
+            "hood-blower"
+          ]
+        },
+        {
+          "id": "water-heater",
+          "text": "Check the water heater size or add a recirculating pump for four levels and two wet bars",
+          "priority": "walls-open",
+          "products": [
+            "hot-water"
+          ]
+        },
+        {
+          "id": "hvac-zones",
+          "text": "Ask about separate heating and cooling zones for each level",
+          "priority": "walls-open",
+          "products": [
+            "hvac-zoning"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "structure",
+      "number": 2,
+      "title": "Structure and build-outs",
+      "window": "Jan to Mar 2027",
+      "start": "2027-01-12",
+      "end": "2027-03-20",
+      "priority": "before-move-in",
+      "summary": "Framing, doors and stairs happen while the trades are already in the house.",
+      "tasks": [
+        {
+          "id": "bed5",
+          "text": "Build out the 5th bedroom",
+          "priority": "before-move-in"
+        },
+        {
+          "id": "spiral-stair",
+          "text": "Build the outdoor spiral staircase",
+          "priority": "before-move-in"
+        },
+        {
+          "id": "metal-railings",
+          "text": "Use metal for all staircase railings, not wood",
+          "priority": "before-move-in",
+          "products": [
+            "railings"
+          ]
+        },
+        {
+          "id": "screen-doors",
+          "text": "Fix the screen doors on the penthouse and main-level doors to the balcony",
+          "priority": "before-move-in"
+        },
+        {
+          "id": "tall-doors",
+          "text": "Owner's bedroom: taller doors (confirm which doors and the height you want)",
+          "priority": "before-move-in"
+        },
+        {
+          "id": "owner-wet-bar",
+          "text": "Add a wet bar to the owner's bedroom",
+          "priority": "before-move-in",
+          "products": [
+            "beverage-fridge-kitchen",
+            "beverage-fridge-owner",
+            "beverage-fridge-penthouse"
+          ]
+        },
+        {
+          "id": "elevator",
+          "text": "Decide whether to add the elevator, which the floor plan shows as optional",
+          "priority": "before-move-in"
+        }
+      ]
+    },
+    {
+      "id": "floors",
+      "number": 3,
+      "title": "Floors and bathrooms",
+      "window": "Mar to Apr 2027",
+      "start": "2027-03-02",
+      "end": "2027-04-24",
+      "priority": "before-move-in",
+      "summary": "Floors go down after the wiring is done and before the cabinets go in.",
+      "tasks": [
+        {
+          "id": "redo-floors",
+          "text": "Redo the floors on all levels (the current ones are scratched from the previous owner)",
+          "priority": "before-move-in",
+          "products": [
+            "hardwood-floor"
+          ]
+        },
+        {
+          "id": "heated-owner-bath",
+          "text": "Heated floors in the owner's bathroom",
+          "priority": "before-move-in",
+          "products": [
+            "heated-floor"
+          ]
+        },
+        {
+          "id": "heated-upper-baths",
+          "text": "Heated floors in the upper-level bathrooms",
+          "priority": "before-move-in",
+          "products": [
+            "heated-floor"
+          ]
+        },
+        {
+          "id": "remodel-baths",
+          "text": "Remodel all bathrooms",
+          "priority": "before-move-in",
+          "products": [
+            "bath-fixtures"
+          ]
+        },
+        {
+          "id": "gym-floor",
+          "text": "Gym floor that can take dropped weights",
+          "priority": "before-move-in",
+          "products": [
+            "gym-floor"
+          ]
+        },
+        {
+          "id": "pick-floor-finish",
+          "text": "Pick floor finishes after the wiring is done and before cabinets go in",
+          "priority": "before-move-in"
+        }
+      ]
+    },
+    {
+      "id": "kitchen",
+      "number": 4,
+      "title": "Kitchen and appliances",
+      "window": "Apr to May 2027",
+      "start": "2027-04-06",
+      "end": "2027-05-29",
+      "priority": "before-move-in",
+      "summary": "Cabinets, sinks and the appliance suite. Buy 3 to 6 months before delivery; dealers may hold a sale price for a later delivery.",
+      "tasks": [
+        {
+          "id": "cabinets",
+          "text": "Redo all cabinets",
+          "priority": "before-move-in"
+        },
+        {
+          "id": "cabinet-lights",
+          "text": "Add lights inside kitchen drawers and cabinets that turn on when opened and turn off when shut",
+          "priority": "before-move-in",
+          "products": [
+            "cabinet-lighting"
+          ]
+        },
+        {
+          "id": "sinks",
+          "text": "Kitchen sink set: Kohler Prolific workstation sink, Brizo Litze pull-down faucet and soap dispenser, Delta all-metal glass rinser, and the Zip HydroTap for filtered boiling, chilled and sparkling water. Four countertop holes. Replace the other sinks too",
+          "priority": "before-move-in",
+          "products": [
+            "kitchen-sink"
+          ],
+          "links": [
+            {
+              "label": "Inspiration video 1",
+              "href": "https://youtube.com/shorts/VZGETZRwlXY"
+            },
+            {
+              "label": "Inspiration video 2",
+              "href": "https://youtube.com/shorts/q7lIhS-k0k8"
+            },
+            {
+              "label": "Inspiration video 3",
+              "href": "https://youtube.com/shorts/BF24Z6VMSQ4"
+            }
+          ]
+        },
+        {
+          "id": "rangetop",
+          "text": "Rangetop: Wolf 36-inch sealed burner rangetop, 6 burners (SRT366). The showroom tag was the propane model, so get the natural gas price",
+          "priority": "before-move-in",
+          "products": [
+            "rangetop"
+          ]
+        },
+        {
+          "id": "ovens",
+          "text": "Wall ovens: Wolf M Series 30-inch Transitional double oven (DO3050TM/S/T). Ask the chef whether steam matters, since Miele is the alternative",
+          "priority": "before-move-in",
+          "products": [
+            "double-oven"
+          ]
+        },
+        {
+          "id": "hood",
+          "text": "Hood: Wolf 36-inch Low Profile wall hood (PW362210) plus a blower around 900 cubic feet per minute",
+          "priority": "before-move-in",
+          "products": [
+            "hood",
+            "hood-blower"
+          ]
+        },
+        {
+          "id": "microwave",
+          "text": "Microwave: decide between a built-in Wolf drop-down door model and a regular microwave hidden in the butler's pantry",
+          "priority": "before-move-in",
+          "products": [
+            "microwave"
+          ]
+        },
+        {
+          "id": "warming-drawer",
+          "text": "Warming drawer: Wolf 30-inch (WWD30), price by dealer quote",
+          "priority": "later",
+          "products": [
+            "warming-drawer"
+          ]
+        },
+        {
+          "id": "fridge",
+          "text": "Refrigerator: Sub-Zero Classic 42-inch French door built in flush (CL4250UFD/S/P). Decide Classic versus Designer, and whether it is panel-ready",
+          "priority": "before-move-in",
+          "products": [
+            "refrigerator"
+          ]
+        },
+        {
+          "id": "dishwasher",
+          "text": "Dishwasher: Cove, model to confirm",
+          "priority": "before-move-in",
+          "products": [
+            "dishwasher"
+          ]
+        },
+        {
+          "id": "laundry",
+          "text": "Washer and dryer: Speed Queen TC5 classic top-load washer (TC5003BN, matte black) and the matching DC5 dryer (DC5004BE electric or DC5004BG gas); confirm gas or electric dryer hookup",
+          "priority": "before-move-in",
+          "products": [
+            "washer",
+            "dryer"
+          ]
+        },
+        {
+          "id": "bev-fridges",
+          "text": "Three single-zone glass-door beverage fridges for sodas and beer: Sub-Zero in the kitchen to match the suite, Fisher & Paykel in the owner's suite bar for quiet, True Residential in the penthouse bar for capacity and looks",
+          "priority": "later",
+          "products": [
+            "beverage-fridge-kitchen",
+            "beverage-fridge-owner",
+            "beverage-fridge-penthouse"
+          ]
+        },
+        {
+          "id": "ice-maker",
+          "text": "Ice maker, brand and spot to be chosen",
+          "priority": "later",
+          "products": [
+            "ice-maker"
+          ]
+        },
+        {
+          "id": "disposals",
+          "text": "Garbage disposals at every kitchen and wet bar sink",
+          "priority": "before-move-in",
+          "products": [
+            "disposal"
+          ]
+        },
+        {
+          "id": "water-filtration",
+          "text": "Whole-house water filtration, system to be chosen with the plumber",
+          "priority": "before-move-in",
+          "products": [
+            "water-filtration"
+          ]
+        },
+        {
+          "id": "pot-filler",
+          "text": "Pot filler behind the rangetop",
+          "priority": "before-move-in",
+          "products": [
+            "pot-filler"
+          ]
+        },
+        {
+          "id": "water-taps",
+          "text": "Three instant hot and cold filtered water taps: kitchen, owner's wet bar and penthouse wet bar. A small separate faucet beside each sink with near-boiling and chilled drinking water",
+          "priority": "before-move-in",
+          "products": [
+            "water-tap"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "smart",
+      "number": 5,
+      "title": "Smart home, audio and security",
+      "window": "May to Jul 2027",
+      "start": "2027-05-03",
+      "end": "2027-07-17",
+      "priority": "before-move-in",
+      "summary": "Goal: one system that controls all lights and automation across the house in Apple Home. The wire is already in, so devices can arrive in waves.",
+      "tasks": [
+        {
+          "id": "apple-home-setup",
+          "text": "Apple Home wiring and setup for the whole house",
+          "priority": "before-move-in",
+          "products": [
+            "home-hub"
+          ]
+        },
+        {
+          "id": "lutron",
+          "text": "Lighting: Lutron smart switches and dimmers on every circuit, with the hub (confirm the current model and device limit)",
+          "priority": "before-move-in",
+          "products": [
+            "lighting-control"
+          ]
+        },
+        {
+          "id": "home-hub",
+          "text": "Keep an Apple TV or HomePod at home as the Apple Home hub",
+          "priority": "before-move-in",
+          "products": [
+            "home-hub"
+          ]
+        },
+        {
+          "id": "wall-displays",
+          "text": "Apple Home display in each room, some wall-mounted",
+          "priority": "later",
+          "products": [
+            "wall-display"
+          ]
+        },
+        {
+          "id": "locks",
+          "text": "Apple-compatible lock and doorbell on both doors",
+          "priority": "before-move-in",
+          "products": [
+            "smart-lock",
+            "doorbell"
+          ]
+        },
+        {
+          "id": "cameras",
+          "text": "Security cameras inside and outside, with the system set up in Apple Home",
+          "priority": "before-move-in",
+          "products": [
+            "camera"
+          ]
+        },
+        {
+          "id": "garage-opener",
+          "text": "Garage opener controllable from the Home app",
+          "priority": "before-move-in",
+          "products": [
+            "garage"
+          ]
+        },
+        {
+          "id": "sonos",
+          "text": "Sonos speakers built into the rooms and the outdoor terraces. Final layout and zones from the installer: sound optimized across each floor, with separate zones only where needed",
+          "priority": "later",
+          "products": [
+            "amp",
+            "ceiling-speaker",
+            "outdoor-speaker"
+          ]
+        },
+        {
+          "id": "theater",
+          "text": "Center Media room: separate theater system with its own surround setup",
+          "priority": "later",
+          "products": [
+            "theater"
+          ]
+        },
+        {
+          "id": "tvs",
+          "text": "Buy 6 TVs",
+          "priority": "later",
+          "products": [
+            "tv"
+          ]
+        },
+        {
+          "id": "shades",
+          "text": "Motorized shades and drapes on all windows: Lutron Serena for shades, Motionblinds for drapes; confirm what works with Apple Home",
+          "priority": "later",
+          "products": [
+            "shades",
+            "drapery"
+          ]
+        },
+        {
+          "id": "network",
+          "text": "Network rack, access points and the equipment closet gear",
+          "priority": "before-move-in",
+          "products": [
+            "network",
+            "rack"
+          ]
+        },
+        {
+          "id": "backup-power",
+          "text": "Backup power: decide Tesla Powerwall versus a gas generator",
+          "priority": "later",
+          "products": [
+            "backup-power"
+          ]
+        },
+        {
+          "id": "ev-chargers",
+          "text": "Install the two EV chargers",
+          "priority": "before-move-in",
+          "products": [
+            "ev-charger"
+          ]
+        },
+        {
+          "id": "solar-assessment",
+          "text": "Roof assessment for solar panels, and check Crown's homeowners association rules",
+          "priority": "later",
+          "products": [
+            "solar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "finishes",
+      "number": 6,
+      "title": "Finishes, then furniture last",
+      "window": "Jun to Aug 2027",
+      "start": "2027-06-01",
+      "end": "2027-08-21",
+      "priority": "before-move-in",
+      "summary": "Paint once the dust is gone. Furniture comes after everything above is done.",
+      "tasks": [
+        {
+          "id": "repaint",
+          "text": "Repaint the walls once wiring, floors and cabinets are done",
+          "priority": "before-move-in"
+        },
+        {
+          "id": "drapes",
+          "text": "Get drapes and curtains for all windows",
+          "priority": "before-move-in",
+          "products": [
+            "drapery"
+          ]
+        },
+        {
+          "id": "quotes",
+          "text": "Write inspirational quotes on the walls, maybe in the gym and above the entrance doorway",
+          "priority": "later"
+        },
+        {
+          "id": "furniture-last",
+          "text": "Furniture comes last, after everything above is done",
+          "priority": "later"
+        }
+      ]
+    }
+  ],
+  "sonosZones": {
+    "intro": "Each zone needs its own amp output. One Sonos Amp is one zone: it plays one source at one volume, however many speakers are attached. Sound flows across open areas, and a space only becomes its own zone where you want separate control. This is a starting point from the floor plan, so the installer should confirm it room by room.",
+    "zones": [
+      {
+        "zone": 1,
+        "level": "Entry",
+        "areas": "Gallery, Entrance Hall, Hall (four ceiling speakers in a line)",
+        "rooms": [
+          "entry.gallery",
+          "entry.centerHall",
+          "entry.hall"
+        ]
+      },
+      {
+        "zone": 2,
+        "level": "Entry",
+        "areas": "Office, on its own",
+        "rooms": [
+          "entry.office"
+        ]
+      },
+      {
+        "zone": 3,
+        "level": "Entry",
+        "areas": "Room and Studio together, or split if one becomes a gym",
+        "rooms": [
+          "entry.studio"
+        ]
+      },
+      {
+        "zone": 4,
+        "level": "Entry",
+        "areas": "Center Media: separate theater system with its own surround setup",
+        "rooms": [
+          "entry.media"
+        ]
+      },
+      {
+        "zone": 5,
+        "level": "Main",
+        "areas": "Great Room, Living Room, Sun Room together (six to eight speakers)",
+        "rooms": [
+          "main.great",
+          "main.living"
+        ]
+      },
+      {
+        "zone": 6,
+        "level": "Main",
+        "areas": "Kitchen and Formal Dining (keep speakers away from the hood)",
+        "rooms": [
+          "main.kitchen",
+          "main.dining"
+        ]
+      },
+      {
+        "zone": 7,
+        "level": "Main",
+        "areas": "Terrace, outdoor-rated",
+        "rooms": [
+          "main.terrace"
+        ]
+      },
+      {
+        "zone": 8,
+        "level": "Upper",
+        "areas": "Owner's Suite, with the Owner's Bath on its own amp so it can differ",
+        "rooms": [
+          "upper.ownerSuite",
+          "upper.ownerBath",
+          "upper.retreat"
+        ]
+      },
+      {
+        "zone": 9,
+        "level": "Upper",
+        "areas": "Bedroom #2 and Bedroom #3, separate from each other if kids or guests sleep there",
+        "rooms": [
+          "upper.bed2",
+          "upper.bed3"
+        ]
+      },
+      {
+        "zone": 10,
+        "level": "Upper",
+        "areas": "Hall and stair opening, kept low",
+        "rooms": [
+          "upper.upperHall"
+        ]
+      },
+      {
+        "zone": 11,
+        "level": "Penthouse",
+        "areas": "Penthouse Loft (four speakers)",
+        "rooms": [
+          "penthouse.loft"
+        ]
+      },
+      {
+        "zone": 12,
+        "level": "Penthouse",
+        "areas": "Outdoor terraces, as one zone or split between living and dining",
+        "rooms": [
+          "penthouse.livingTerrace",
+          "penthouse.diningTerrace",
+          "penthouse.sunTerrace"
+        ]
+      },
+      {
+        "zone": 13,
+        "level": "Penthouse",
+        "areas": "Bedroom #5",
+        "rooms": [
+          "penthouse.bed5"
+        ]
+      }
+    ],
+    "notes": [
+      "Other bathrooms can share the amp of the room next to them. They then play the same thing at the same volume. Use moisture-rated speakers, especially over showers.",
+      "The Sonos Amp Multi (announced January 2026, installer-only, about $3,499) has eight 125-watt outputs but each output is one channel, so a stereo pair uses two outputs and one unit covers at most four zones. Thirteen zones is roughly three Amp Multis plus one Amp, about the same money as thirteen separate Amps at $799 each; the installer decides which layout fits the closet.",
+      "Confirm which optional items in the floor plan (wet bars, spiral stairs, elevator) are actually built before the installer counts speakers."
+    ]
+  },
+  "markers": {
+    "legend": [
+      {
+        "kind": "speaker",
+        "label": "Sonos zone (number)",
+        "glyph": "♪"
+      },
+      {
+        "kind": "tv",
+        "label": "TV with wood backing",
+        "glyph": "TV"
+      },
+      {
+        "kind": "display",
+        "label": "Apple Home wall display",
+        "glyph": "◧"
+      },
+      {
+        "kind": "camera",
+        "label": "Camera",
+        "glyph": "◉"
+      },
+      {
+        "kind": "lock",
+        "label": "Smart lock and doorbell",
+        "glyph": "⌂"
+      },
+      {
+        "kind": "heat",
+        "label": "Heated floor",
+        "glyph": "≋"
+      },
+      {
+        "kind": "water",
+        "label": "Plumbing: pot filler, ice maker, disposal, filtration",
+        "glyph": "💧"
+      },
+      {
+        "kind": "bev",
+        "label": "Beverage fridge",
+        "glyph": "▯"
+      },
+      {
+        "kind": "rack",
+        "label": "Equipment closet and network rack",
+        "glyph": "▤"
+      },
+      {
+        "kind": "ev",
+        "label": "EV charger circuit",
+        "glyph": "⚡"
+      },
+      {
+        "kind": "gym",
+        "label": "Gym floor",
+        "glyph": "●"
+      },
+      {
+        "kind": "gas",
+        "label": "Gas and power for grill or outdoor fridge",
+        "glyph": "✦"
+      }
+    ],
+    "rooms": {
+      "entry.gallery": [
+        {
+          "kind": "speaker",
+          "zone": 1
+        },
+        {
+          "kind": "lock",
+          "label": "Front door: lock, doorbell, camera"
+        },
+        {
+          "kind": "display"
+        }
+      ],
+      "entry.centerHall": [
+        {
+          "kind": "speaker",
+          "zone": 1
+        }
+      ],
+      "entry.hall": [
+        {
+          "kind": "speaker",
+          "zone": 1
+        }
+      ],
+      "entry.office": [
+        {
+          "kind": "speaker",
+          "zone": 2
+        },
+        {
+          "kind": "display"
+        }
+      ],
+      "entry.studio": [
+        {
+          "kind": "speaker",
+          "zone": 3
+        },
+        {
+          "kind": "gym",
+          "label": "Gym floor if the studio becomes the gym"
+        },
+        {
+          "kind": "tv",
+          "label": "TV 1"
+        }
+      ],
+      "entry.media": [
+        {
+          "kind": "speaker",
+          "zone": 4,
+          "label": "Theater surround, own system"
+        },
+        {
+          "kind": "tv",
+          "label": "TV 2, theater"
+        },
+        {
+          "kind": "display"
+        }
+      ],
+      "entry.mechanical": [
+        {
+          "kind": "rack",
+          "label": "Equipment closet: rack, amps, lighting hub, network, water filtration, backup power tie-in"
+        },
+        {
+          "kind": "water",
+          "label": "Whole-house water filtration where water enters"
+        }
+      ],
+      "entry.garage": [
+        {
+          "kind": "ev",
+          "label": "Two EV charger circuits"
+        },
+        {
+          "kind": "camera",
+          "label": "Garage camera and smart opener"
+        },
+        {
+          "kind": "lock",
+          "label": "Garage entry door lock"
+        }
+      ],
+      "main.great": [
+        {
+          "kind": "speaker",
+          "zone": 5
+        },
+        {
+          "kind": "tv",
+          "label": "TV 3, great room"
+        },
+        {
+          "kind": "display"
+        }
+      ],
+      "main.living": [
+        {
+          "kind": "speaker",
+          "zone": 5
+        }
+      ],
+      "main.kitchen": [
+        {
+          "kind": "speaker",
+          "zone": 6
+        },
+        {
+          "kind": "water",
+          "label": "Pot filler, instant hot and cold water tap, ice maker, disposal, cabinet lighting feed, makeup air"
+        },
+        {
+          "kind": "display"
+        }
+      ],
+      "main.dining": [
+        {
+          "kind": "speaker",
+          "zone": 6
+        }
+      ],
+      "main.butlerMenu": [
+        {
+          "kind": "bev",
+          "label": "Beverage fridge, disposal"
+        }
+      ],
+      "main.terrace": [
+        {
+          "kind": "speaker",
+          "zone": 7,
+          "label": "Outdoor-rated speakers"
+        },
+        {
+          "kind": "camera",
+          "label": "Terrace camera"
+        },
+        {
+          "kind": "gas",
+          "label": "Gas and power for a grill"
+        }
+      ],
+      "upper.ownerSuite": [
+        {
+          "kind": "speaker",
+          "zone": 8
+        },
+        {
+          "kind": "tv",
+          "label": "TV 4, owner's suite"
+        },
+        {
+          "kind": "display"
+        },
+        {
+          "kind": "bev",
+          "label": "New owner's wet bar"
+        },
+        {
+          "kind": "water",
+          "label": "Instant hot and cold water tap, disposal"
+        }
+      ],
+      "upper.ownerBath": [
+        {
+          "kind": "speaker",
+          "zone": 8,
+          "label": "Own amp output, moisture-rated"
+        },
+        {
+          "kind": "heat",
+          "label": "Heated floor"
+        }
+      ],
+      "upper.bath2": [
+        {
+          "kind": "heat",
+          "label": "Heated floor"
+        }
+      ],
+      "upper.bed2": [
+        {
+          "kind": "speaker",
+          "zone": 9
+        },
+        {
+          "kind": "display"
+        }
+      ],
+      "upper.bed3": [
+        {
+          "kind": "speaker",
+          "zone": 9
+        },
+        {
+          "kind": "display"
+        }
+      ],
+      "upper.upperHall": [
+        {
+          "kind": "speaker",
+          "zone": 10,
+          "label": "Kept low"
+        }
+      ],
+      "upper.laundry": [
+        {
+          "kind": "water",
+          "label": "Washer and dryer; confirm gas or electric"
+        }
+      ],
+      "upper.wetBar": [
+        {
+          "kind": "bev",
+          "label": "Beverage fridge, disposal"
+        }
+      ],
+      "penthouse.loft": [
+        {
+          "kind": "speaker",
+          "zone": 11,
+          "label": "Four speakers"
+        },
+        {
+          "kind": "tv",
+          "label": "TV 5, loft"
+        },
+        {
+          "kind": "display"
+        }
+      ],
+      "penthouse.bed5": [
+        {
+          "kind": "speaker",
+          "zone": 13
+        },
+        {
+          "kind": "tv",
+          "label": "TV 6, bedroom 5"
+        },
+        {
+          "kind": "display"
+        }
+      ],
+      "penthouse.wetBar": [
+        {
+          "kind": "bev",
+          "label": "Beverage fridge, disposal"
+        },
+        {
+          "kind": "water",
+          "label": "Instant hot and cold water tap"
+        }
+      ],
+      "penthouse.livingTerrace": [
+        {
+          "kind": "speaker",
+          "zone": 12,
+          "label": "Outdoor-rated"
+        },
+        {
+          "kind": "camera",
+          "label": "Terrace camera"
+        },
+        {
+          "kind": "gas",
+          "label": "Gas and power for grill or outdoor fridge"
+        }
+      ],
+      "penthouse.diningTerrace": [
+        {
+          "kind": "speaker",
+          "zone": 12,
+          "label": "Outdoor-rated"
+        }
+      ]
+    },
+    "notes": [
+      "TV spots are proposed from the floor plan; the doc only says six TVs. Move them once the designer confirms the layout.",
+      "Every room with windows gets a power or low-voltage feed at the window head for shades and drapes, so those are not marked individually.",
+      "The Sonos zone numbers match the zone table below. The installer confirms speaker counts room by room."
+    ]
+  },
+  "budget": {
+    "appliances": {
+      "target": 30000,
+      "note": "Listed prices for the decided appliances add up to about $51,500 to $52,000, roughly $21,500 to $22,000 over the $30,000 budget. That counts the rangetop, double oven, hood, Sub-Zero 42-inch fridge, Cove dishwasher, Speed Queen washer and dryer, and the three beverage fridges (Sub-Zero, Fisher & Paykel and True, about $12,500 together; three Frigidaires would be about $2,400). It does not count the microwave, warming drawer, hood blower, ice maker, disposals, water filtration, backup power, installation or makeup air. The Sub-Zero and Wolf package offer through December 31 could take up to $2,500 off, if the pieces qualify.",
+      "caveat": "Wolf does not let dealers show prices online, so every Wolf price here is a manufacturer list price and local pricing varies. Get real quotes before counting on any total."
+    }
+  },
+  "why": [
+    {
+      "title": "Wolf for cooking",
+      "text": "Everything that touches heat is Wolf so it matches. The Transitional style looks refined and modern, not like a restaurant. For a chef cooking daily, Wolf holds a steady low flame on every burner so you can simmer anywhere, and has the largest premium service network in the US."
+    },
+    {
+      "title": "Sub-Zero and Cove for the fridge and dishwasher",
+      "text": "After seeing the appliances in person, you moved from Bosch to the Sub-Zero Classic 42-inch French door fridge built in flush with the wall, with a Cove dishwasher so the whole suite matches the Wolf cooking pieces. The Bosch 800 fridge (about $4,000) and dishwasher (about $1,400) are the cheaper fallback if the budget has to come down."
+    },
+    {
+      "title": "Speed Queen for laundry",
+      "text": "The TC5 is the buy-once pair: commercial-grade build, a metal transmission and a 5-year full warranty on the whole machine. It is old school on purpose, with an agitator and no app, and it washes in about 30 minutes. The LG top-load pair (WT7900HBA and DLEX7900BE, about $999 each) stays on the page as the cheaper, app-connected fallback."
+    }
+  ],
+  "tradeoffs": [
+    {
+      "title": "Wolf oven broiler",
+      "text": "Houzz owners called the M Series broiler weak and said convection broil was removed. A chef who sears under the broiler should test one in a showroom."
+    },
+    {
+      "title": "Wolf oven controls",
+      "text": "Owners found the touchscreen plus knob input a bit clunky."
+    },
+    {
+      "title": "Wolf oven weight",
+      "text": "The double oven ships at about 387 pounds, so check the cabinet and the delivery path."
+    },
+    {
+      "title": "Miele is the alternate for ovens",
+      "text": "If your chef wants steam. No Miele double oven price has been found yet."
+    },
+    {
+      "title": "Makeup air",
+      "text": "A hood over 400 cubic feet per minute generally triggers a code requirement for makeup air. Confirm local code with your contractor."
+    },
+    {
+      "title": "LG washer",
+      "text": "An unbalanced load can trigger an error and need a manual rearrange. Not yet confirmed whether it sends a phone alert for that error."
+    },
+    {
+      "title": "Apple Home",
+      "text": "Essentially no major appliance brand supports Apple HomeKit directly. The LG and Bosch apps send phone notifications, but the appliances will not appear natively in Apple Home. Sub-Zero is not compatible either."
+    },
+    {
+      "title": "Beverage fridges",
+      "text": "Only Fisher & Paykel and Zephyr publish noise figures; Sub-Zero, True and Perlick do not, so the bedroom bar is the one place to favor a published dBA number. Dual-zone wine-and-beverage units waste a third of the box on a 45°F wine section, so every pick here is single zone."
+    }
+  ],
+  "shops": [
+    {
+      "group": "Wolf, Sub-Zero and Cove",
+      "items": [
+        "Sub-Zero, Wolf and Cove showroom in Columbia, MD (9204 Berger Rd, phone (443) 276-2490). Best place to test the oven broiler. Check hours before going.",
+        "ADU (Appliance Distributors Unlimited) in Gaithersburg, closest to the house. Ask for one bundled quote on the Wolf pieces.",
+        "Wolf's offer runs through December 31: three extra years of protection, or a rebate up to $2,500 on a qualifying package."
+      ]
+    },
+    {
+      "group": "Bosch (the fallback)",
+      "items": [
+        "ADU, Mrs. G's (Maryland locations not confirmed), or Best Buy.",
+        "Black Friday savings run through December 2: up to $700 off select appliances and up to $520 off select refrigerators.",
+        "Reminder set for November 25 at 9 AM to check pricing before it ends."
+      ]
+    },
+    {
+      "group": "Speed Queen laundry",
+      "items": [
+        "Bray & Scarff is the Maryland dealer closest to the house and price-matches local retailers; ADU and Abt also carry the TC5 and DC5 pair.",
+        "Street price runs about $1,500 to $1,600 for the washer and about $1,600 for the matte black DC5004BE dryer. Speed Queen runs pair rebates a few times a year, so ask.",
+        "LG fallback: Home Depot or Best Buy, about $999 each."
+      ]
+    },
+    {
+      "group": "Sonos and smart home installers",
+      "items": [
+        "Bethesda Systems: interactive showroom in Bethesda.",
+        "SWAT A/V: family-run installer serving the DC area, free in-home design.",
+        "Gramophone: Sonos Authorized Platinum Dealer, phone 410-308-1650; ask which showroom is nearest."
+      ]
+    }
+  ],
+  "shopsNote": "Buying now and scheduling delivery for later may be possible. Ask each dealer, since the family does not move in until summer 2027.",
+  "dealerChecklist": [
+    "Ask for one bundled quote on the cooktop, double oven, hood with blower, microwave drawer and warming drawer.",
+    "Ask which blower size and type (internal, in-line or remote) they recommend for 57,600 BTU of burners and a daily chef.",
+    "Ask about lead times. Yale advises buying 3 to 6 months before delivery.",
+    "Ask whether they handle installation and service, or whether you need a separate authorized technician.",
+    "Confirm the cabinet cutout sizes for the cooktop, double oven and microwave drawer.",
+    "Ask about Bosch and Wolf rebates for buying multiple pieces.",
+    "Ask whether you can buy at the sale price now and schedule delivery later."
+  ],
+  "sources": "Prices come from Wolf's own site, Designer Appliances, Hagedorn's, Yale Appliance, Best Buy, Reviewed, RTINGS and other retailer and review pages, plus the product research behind each card. These are list or street prices that change often. Items without a price are not priced yet, and nothing here is a final quote. The Sonos zone plan and the floor-plan markers come from the floor plan and reasoning, not from an installer."
+}

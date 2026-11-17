@@ -1,0 +1,61 @@
+{
+  "category": "water-tap",
+  "researchedOn": "2026-11-15",
+  "items": [
+    {
+      "id": "insinkerator-hc-wave-cwt100",
+      "category": "water-tap",
+      "tier": "good",
+      "currentPick": false,
+      "name": "InSinkErator Involve HC-Wave Hot/Cool Dispenser + CWT100 Chiller",
+      "brand": "InSinkErator",
+      "model": "HC-WAVEC-SS (faucet + 2/3 gal hot tank) + CWT100 (chiller, SKU 45512-ISE)",
+      "price": 1511,
+      "priceNote": "Per location: HC-WAVEC-SS chrome $591.50 at Frank Webb (list $896) + CWT100 chiller $919 at Supreme Kitchen & Bath (MSRP $1,236), both checked 2026-11-15. Add about $100 for the optional InSinkErator F-201 filter cartridge/head if not already filtered.",
+      "url": "https://www.insinkerator.com/en-us/shop/insinkerator/insinkerator-hcwavess",
+      "imageUrl": "https://frankwebb.com/cdn/shop/files/433031.jpg?crop=center&format=webp&height=515&v=1790766929&width=515",
+      "blurb": "The familiar two-lever instant-hot tap: near-boiling water from a 2/3-gallon stainless tank plus a second lever for cold. Out of the box the cold side is only filtered, unheated tap water, so the CWT100 compressor chiller is added under the counter to serve it at about 40 F.",
+      "caveats": "Cold side is NOT chilled unless the CWT100 ($919) is added; HC-Wave is the current 2026 hot/cool system (the old CWT-00 chiller and HOT150 hot/cool pairing are discontinued). Hot tank 750 W / 6.25 A on 115 V plus the 135 W chiller, so plan a dedicated GFCI outlet under the counter. Chiller is 10.3 x 8.7 x 14.6 in and 30 lb, and the tank is 2/3 gal (60 cups/hr). Filter cartridge not included; budget roughly $60-100 per year per location. Available from stock at plumbing retailers."
+    },
+    {
+      "id": "franke-universal-hot-cold-ht400-ct200",
+      "category": "water-tap",
+      "tier": "better",
+      "currentPick": false,
+      "name": "Franke Universal Hot & Cold Filtration Faucet + HT-400 Heater + CT-200 Chiller",
+      "brand": "Franke",
+      "model": "UNL-HC-304 (stainless) + HT-400 heating tank + CT-200 chiller tank",
+      "price": 2653,
+      "priceNote": "Per location: UNL-HC-304 $702 (MSRP $975) + HT-400 $565.20 (MSRP $785) + CT-200 $1,386 (MSRP $1,925), all at Chicago Faucet Shoppe on 2026-11-15; Franke announced a price increase on 2026-01-01. Add a Franke filter head and cartridge (about $150-250) per location. Chosen over Grohe Red + Blue because Grohe Red (boiling) is not sold in the US; grohe.us lists only the Blue chilled/sparkling mixer at $3,479 with no hot side.",
+      "url": "https://www.chicagofaucetshoppe.com/product-p/fra-unl-hc-304.htm",
+      "imageUrl": "https://cdn11.bigcommerce.com/s-35brafty7g/images/stencil/1280x1280/products/906170/137473/FRA-UNL-HC-304-2__13155.1721342472.png?c=1",
+      "blurb": "A designer-grade single-hole hot and cold filtration faucet (Franke's current Universal series, successor to Little Butler) fed by two purpose-built tanks: the HT-400 holds 5/8 gallon at a digitally set 176-208 F, and the CT-200 is a real compressor chiller that holds about 40 F at up to 1 gallon per hour. Several finishes are available to match the main faucet.",
+      "caveats": "Three components to fit under the counter: HT-400 (1,100 W) and CT-200 (115 V, 135 W, 14.75 in tall, 26 lb) each need a receptacle, so run a dedicated 20 A GFCI circuit per location. CT-200 is a special-order item (2-4 week lead time) and carries only a 1-year warranty versus 5 years on the HT-400. Filter system sold separately; budget roughly $100-150 per year per location in cartridges. Finish-matched faucets (brass, black, nickel) run $100-250 more than stainless."
+    },
+    {
+      "id": "zip-hydrotap-g5-classic-plus-bcs",
+      "category": "water-tap",
+      "tier": "best",
+      "currentPick": true,
+      "name": "Zip HydroTap G5 Classic Plus - Boiling, Chilled and Sparkling",
+      "brand": "Zip Water",
+      "model": "HydroTap Classic Plus BCS 120V (ClassicPlus-C-CS-120 chrome; also brushed nickel, gunmetal, black, brushed gold)",
+      "price": 6045,
+      "priceNote": "Per location: starting at $6,045 for the Classic Plus for Home kit (tap + G5 under-counter command center + filter) on us.zipwater.com on 2026-11-15; Cube Plus and Arc Plus shapes are $6,165 and the Celsius Plus all-in-one mixer version is $7,845. Professional installation by a Zip-authorized technician is extra (typically $500-1,000) and is required for the full 3-year warranty. Quooker Fusion + Cube was considered but Quooker has no official US distribution or 120 V product, so it was not priced.",
+      "url": "https://us.zipwater.com/hydrotap-product-range",
+      "imageUrl": "https://us.zipwater.com/wp-content/uploads/2023/01/Classic_Plus-BCS-Chrome_Garnishing-Drink_600x400-scaled-600x400.jpg",
+      "blurb": "One slim touch-and-turn tap delivers instant filtered boiling, chilled and sparkling water from a single under-counter G5 command center with a touchscreen, child safety lock and sleep timer. It is the only option here where all three temperatures come from one unit and one faucet, with no separate heater and chiller to fit.",
+      "caveats": "Installs as a secondary tap beside the main sink; can sit on a countertop drip tray with an optional plumbed drain. Command center is 13.1 h x 11 w x 16 d in and 66 lb, air-cooled so leave ventilation clearance in the cabinet. Needs 110-120 V 15 A on a NEMA 5-15 outlet (use a dedicated GFCI circuit), 37-100 psi supply with 1 gpm minimum. 120 V model makes about 2.3 8-quart pots of boiling and 100 glasses of chilled/sparkling per hour (0.5 gal cold tank); a 240 V version roughly doubles output. Sparkling needs a 1.5 lb or 5 lb CO2 cylinder (replace every 6-12 months). Filter change at least annually; Zip Care for Home service plan starts at $699 per year. Must be bought from an authorized Zip dealer and installed by a Zip technician for warranty."
+    }
+  ],
+  "notes": [
+    "Category names: 'instant hot and cold water dispenser' or 'hot/cold filtration faucet' (US plumbing trade); the all-in-one premium units are called 'boiling and chilled water taps' or '3-in-1 / 5-in-1 taps'. Each needs its own 1-3/8 in hole in the counter or sink deck beside the main faucet.",
+    "Electrical rough-in per location: a dedicated 20 A, 120 V GFCI duplex receptacle inside the sink cabinet. Good/better tiers draw 750-1,100 W for the heater plus about 135 W for the chiller (two plugs); the Zip G5 is a single NEMA 5-15 plug at 15 A. Keep the outlet reachable and off the dishwasher or disposal circuit.",
+    "Plumbing rough-in per location: a 1/4 in or 3/8 in filtered cold-water feed with an angle stop (add a filter head so both hot and cold are filtered), 37-100 psi supply, and for the Zip either a countertop drip tray or an optional 1/2 in plumbed drain for its recessed drain tray; the InSinkErator and Franke tanks have no drain.",
+    "Cabinet space per location: good tier needs roughly 10 x 9 x 15 in for the chiller plus the hot tank; better tier needs two 15 in tall tanks; Zip G5 needs 13 x 11 x 16 in plus ventilation clearance (air-cooled compressor) and the 66 lb command center sits on the cabinet floor. The wet bars' smaller sink bases should be verified before choosing.",
+    "Sparkling water (Zip best tier only) requires a 1.5 lb or 5 lb CO2 cylinder in the cabinet (CGA320 fitting), replaced every 6-12 months; Zip sells pairs of 1.5 lb cylinders and single 5 lb cylinders on its US store.",
+    "Typical annual filter cost per location: roughly $60-100 (InSinkErator F-201 style cartridge), $100-150 (Franke), and $120-200 for a Zip G5 cartridge plus CO2; Zip's all-inclusive Zip Care for Home plan starts at $699 per year. Multiply by three locations.",
+    "Lead time and sourcing: InSinkErator HC-Wave and CWT100 ship from stock; Franke CT-200 chiller is special order (2-4 weeks) and finish-matched faucets can take longer; Zip HydroTap must be purchased through an authorized dealer with installation by a Zip-authorized technician for warranty coverage, so allow 4-8 weeks and book the installer before drywall close-in.",
+    "Not available in the US as of November 2026: Grohe Red boiling tap (only Grohe Blue chilled/sparkling is sold on grohe.us) and Quooker Fusion/Cube (no official US distributor or 120 V model), which is why Franke and Zip fill the better and best tiers."
+  ]
+}

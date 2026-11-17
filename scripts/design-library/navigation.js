@@ -17,7 +17,8 @@ export function initializeDesignLibraryHeader(scope = document) {
   const pathname = window.location.pathname.replace(/\.html$/, '').replace(/\/$/, '');
   const section = window.location.hash.startsWith('#/explorations') || pathname === '/explorations'
     ? 'explorations'
-    : pathname === '/mineral-walnut-roadmap' ? 'move-in' : 'designs';
+    : pathname === '/mineral-walnut-roadmap' ? 'move-in'
+      : pathname === '/remodeling-plan' ? 'remodel' : 'designs';
   header.querySelectorAll('[data-library-section]').forEach(link => {
     if (link.dataset.librarySection === section) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');

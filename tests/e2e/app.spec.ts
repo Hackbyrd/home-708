@@ -110,3 +110,31 @@ test('opens the reference photos and blueprint viewer', async ({ page, request }
   await page.keyboard.press('Escape');
   await expect(dialog).toHaveCount(0);
 });
+
+test('opens the remodeling plan from the 3D page and the design library nav', async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.goto('/');
+  await expect(page.locator('canvas[data-scene="city-home"]')).toBeVisible({ timeout: 60_000 });
+  await page.evaluate(() =>
+    (window as typeof window & { CH?: { stop(): void } }).CH?.stop(),
+  );
+  const button = page.getByRole('link', { name: /^Remodeling/ });
+  await expect(button).toHaveAttribute('href', './remodeling-plan.html');
+
+  await page.goto('/remodeling-plan.html');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Open the walls once');
+  const navLink = page.locator('#design-library-header [data-library-section="remodel"]');
+  await expect(navLink).toHaveAttribute('aria-current', 'page');
+  await expect(page.locator('svg.timeline')).toBeVisible();
+  await expect(page.locator('svg.floor-plan')).toHaveCount(4);
+  await expect(page.locator('#phase-walls .task')).toHaveCount(27);
+
+  const first = page.locator('input[data-task="wiring-plan"]');
+  await first.check();
+  await expect(page.locator('[data-progress="walls"]')).toHaveText('1 of 27 done');
+  await page.reload();
+  await expect(page.locator('input[data-task="wiring-plan"]')).toBeChecked();
+
+  await page.goto('/renders.html');
+  await expect(page.locator('#design-library-header [data-library-section="remodel"]')).toHaveAttribute('href', '/remodeling-plan.html');
+});

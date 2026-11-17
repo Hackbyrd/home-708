@@ -55,6 +55,20 @@ only converts files whose source changed. Rooms show a "Draft renders" badge
 until their renders are regenerated per `docs/render-audit.md`; flip a room's
 `status` to `'final'` in `redesigns.ts` to clear it.
 
+## Remodeling
+
+The control panel's **Remodeling** button and the design library's
+**Remodeling** nav link open `remodeling-plan.html`: the whole-house
+to-do list before furniture, as a phase timeline, a checklist that the browser
+remembers, floor plans marked with where the wire goes, Good / Better / Best
+product cards with pictures and links, the Sonos zone plan and the dealer
+notes. The plan itself lives in `docs/remodeling-plan.json` (seeded from the
+owner's to-do doc) and the product tiers in `docs/remodeling-plan-products.json`.
+Edit either file and run `npm run build:remodeling-plan` to regenerate the page.
+New product research goes through `node scripts/import-remodeling-products.mjs
+<folder>`, which merges the research JSON files and stores a small webp of each
+product under `docs/remodeling-plan-assets/products/`.
+
 ## Quality checks
 
 The View section includes Smooth, Balanced and Detailed graphics presets.

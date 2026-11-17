@@ -12,7 +12,7 @@ export default tseslint.config(
   {
     files: ['scripts/**/*.mjs'],
     languageOptions: {
-      globals: Object.fromEntries(['Buffer', 'console', 'process', 'structuredClone', 'fetch', 'URL'].map(name => [name, 'readonly'])),
+      globals: Object.fromEntries(['Buffer', 'console', 'process', 'structuredClone', 'fetch', 'URL', 'AbortSignal'].map(name => [name, 'readonly'])),
     },
   },
   {
