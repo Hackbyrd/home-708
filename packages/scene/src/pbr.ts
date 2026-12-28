@@ -2,21 +2,15 @@ import {
   Mesh,
   MeshPhysicalMaterial,
   MeshStandardMaterial,
+  NormalBlending,
   PMREMGenerator,
-  Vector2,
-  WebGLRenderer,
-  type Camera,
   type Material,
-  type Scene,
+  type Object3D,
+  type WebGLRenderer,
 } from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
-import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-import { SSAOPass } from 'three/addons/postprocessing/SSAOPass.js';
-import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
-import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
-import { FXAAShader } from 'three/addons/shaders/FXAAShader.js';
+import { PostPipeline } from './post/pipeline.js';
+import { pixelSize, resolvePostTier } from './post/tiers.js';
 import type { PbrHook, QualityPreset, RenderPipeline } from './types.js';
 
 /**
@@ -59,100 +53,130 @@ function tuneMaterial(material: Material, intensity: number): void {
   }
 }
 
+/**
+ * The glass under `root`: transparent physical materials with ordinary
+ * blending. Glass writes no depth, so screen-space ambient occlusion sees the
+ * room behind a pane; the post pipeline has these clear the scene target's
+ * alpha while it draws and skips occlusion there (`post/pipeline.ts`).
+ */
+export function collectGlassMaterials(root: Object3D): Material[] {
+  const glass = new Set<Material>();
+  root.traverse((object) => {
+    if (!(object instanceof Mesh)) return;
+    const materials = Array.isArray(object.material) ? object.material : [object.material];
+    for (const material of materials) {
+      if (
+        material instanceof MeshPhysicalMaterial
+        && material.transparent
+        && material.blending === NormalBlending
+        && !material.premultipliedAlpha
+      ) glass.add(material);
+    }
+  });
+  return [...glass];
+}
+
 export interface ProductionPipeline {
   render: RenderPipeline;
   setQuality(preset: QualityPreset): void;
   resize(width: number, height: number, pixelRatio: number): void;
+  /**
+   * Scales the preset's bloom strength (default 1). Pass 0 when nothing in
+   * view glows, e.g. by day, and the bloom passes are skipped altogether.
+   */
+  setBloomScale(scale: number): void;
+  /**
+   * Materials ambient occlusion must not darken (see `collectGlassMaterials`).
+   * Their blending is switched only for the duration of the scene render.
+   */
+  setOcclusionMask(materials: readonly Material[]): void;
   dispose(): void;
 }
 
+export interface ProductionPipelineOptions {
+  /**
+   * Phones, tablets and low-memory machines: no multisampled HDR target, FXAA
+   * instead, and the smallest bloom chain. When omitted it is inferred from
+   * the canvas, which the controller creates without antialiasing on exactly
+   * those devices.
+   */
+  constrained?: boolean;
+}
+
 /**
- * Selective post-processing: high gets SSAO plus FXAA; balanced gets lightweight
- * FXAA; low renders directly. This keeps the default useful on integrated GPUs.
+ * Smooth renders straight to the canvas. Balanced and Detailed render the
+ * scene once into an HDR target (multisampled where the device can afford it)
+ * and add depth-buffer ambient occlusion and a thresholded bloom in a few
+ * screen-space passes; see `post/pipeline.ts`.
  */
-export function createProductionPipeline(initial: QualityPreset = 'balanced'): ProductionPipeline {
+export function createProductionPipeline(
+  initial: QualityPreset = 'balanced',
+  options: ProductionPipelineOptions = {},
+): ProductionPipeline {
   let quality = initial;
-  let composer: EffectComposer | null = null;
-  let renderPass: RenderPass | null = null;
-  let ssao: SSAOPass | null = null;
-  let bloom: UnrealBloomPass | null = null;
-  let fxaa: ShaderPass | null = null;
+  let post: PostPipeline | null = null;
   let rendererRef: WebGLRenderer | null = null;
-  let sceneRef: Scene | null = null;
-  let cameraRef: Camera | null = null;
-  const size = new Vector2(1, 1);
-  let pixelRatio = 1;
+  let constrained = options.constrained;
+  let bloomScale = 1;
+  let occlusionMask: readonly Material[] = [];
+  // Device pixels asked for through resize(); the drawing buffer until then.
+  let requested: [number, number] | null = null;
 
-  // EffectComposer disposes its buffers, but passes own additional GPU targets.
-  const disposeComposer = (): void => {
-    for (const pass of composer?.passes ?? []) pass.dispose();
-    composer?.dispose();
-    composer = null;
-  };
-
-  const resizeComposer = (): void => {
-    composer?.setPixelRatio(pixelRatio);
-    composer?.setSize(size.x, size.y);
-    fxaa?.material.uniforms.resolution?.value.set(1 / (size.x * pixelRatio), 1 / (size.y * pixelRatio));
-  };
-
-  const rebuild = (renderer: WebGLRenderer, scene: Scene, camera: Camera): void => {
-    disposeComposer();
-    rendererRef = renderer;
-    sceneRef = scene;
-    cameraRef = camera;
-    if (quality === 'low') return;
-    composer = new EffectComposer(renderer);
-    renderPass = new RenderPass(scene, camera);
-    composer.addPass(renderPass);
-    ssao = null;
-    if (quality === 'high') {
-      ssao = new SSAOPass(scene, camera, size.x, size.y);
-      ssao.kernelRadius = 0.65;
-      ssao.minDistance = 0.0005;
-      ssao.maxDistance = 0.018;
-      composer.addPass(ssao);
-    }
-    bloom = new UnrealBloomPass(size, quality === 'high' ? 0.12 : 0.06, 0.3, 1.05);
-    composer.addPass(bloom);
-    fxaa = new ShaderPass(FXAAShader);
-    composer.addPass(fxaa);
-    composer.addPass(new OutputPass());
-    resizeComposer();
+  const disposePost = (): void => {
+    post?.dispose();
+    post = null;
   };
 
   return {
-    render({ renderer, scene, camera, deltaSeconds }) {
-      if (quality === 'low') {
-        rendererRef = renderer; sceneRef = scene; cameraRef = camera;
+    render({ renderer, scene, camera }) {
+      if (renderer !== rendererRef) {
+        // Render targets belong to the renderer that allocated them.
+        disposePost();
+        rendererRef = renderer;
+        constrained = options.constrained
+          ?? renderer.getContext().getContextAttributes()?.antialias === false;
+      }
+      const tier = resolvePostTier(quality, constrained ?? false);
+      if (!tier) {
         renderer.render(scene, camera);
         return;
       }
-      if (!composer || renderer !== rendererRef || scene !== sceneRef || camera !== cameraRef) {
-        rebuild(renderer, scene, camera);
+      if (!post) {
+        post = new PostPipeline(tier);
+        post.setBloomScale(bloomScale);
+        post.setOcclusionMask(occlusionMask);
       }
-      composer!.render(deltaSeconds);
+      if (requested) {
+        post.setSize(requested[0], requested[1]);
+      } else {
+        post.setSize(renderer.domElement.width, renderer.domElement.height);
+      }
+      post.render(renderer, scene, camera);
     },
     setQuality(preset) {
       if (preset === quality) return;
       quality = preset;
-      if (rendererRef && sceneRef && cameraRef) rebuild(rendererRef, sceneRef, cameraRef);
+      const tier = resolvePostTier(quality, constrained ?? false);
+      // Smooth frees every target; the other presets re-fit in place on the next frame.
+      if (tier) post?.setTier(tier);
+      else disposePost();
     },
     resize(width, height, ratio) {
-      size.set(Math.max(1, width), Math.max(1, height));
-      pixelRatio = Math.max(0.5, ratio);
-      resizeComposer();
+      // Only records the size: targets are re-fitted lazily on the next frame,
+      // and only when the pixel dimensions really changed.
+      requested = pixelSize(width, height, ratio);
+    },
+    setBloomScale(scale) {
+      bloomScale = scale;
+      post?.setBloomScale(scale);
+    },
+    setOcclusionMask(materials) {
+      occlusionMask = materials;
+      post?.setOcclusionMask(materials);
     },
     dispose() {
-      disposeComposer();
-      composer = null;
-      renderPass = null;
-      ssao = null;
-      bloom = null;
-      fxaa = null;
+      disposePost();
       rendererRef = null;
-      sceneRef = null;
-      cameraRef = null;
     },
   };
 }

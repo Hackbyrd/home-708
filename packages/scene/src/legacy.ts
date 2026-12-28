@@ -56,9 +56,16 @@ export const buildHouse = legacyBuildHouse as (
   furniture: FurnitureKit,
 ) => HouseModel;
 
-export const makeLandscape = legacyMakeLandscape as (
-  materials: MaterialKit,
-) => Landscape;
+export function makeLandscape(materials: MaterialKit): Landscape {
+  const landscape = legacyMakeLandscape(materials) as Landscape;
+  // Fence rails, posts and finials, piers, curbs, planting beds, light
+  // fixtures and every tree's trunk, limbs and twigs are static: fold them per
+  // material. Instanced pickets, bushes, flowers and tree crowns (which the
+  // seasons hide and recolour), the evening lights and their targets are not
+  // meshes the merge touches, so they stay where the landscape put them.
+  mergeStaticMeshes(landscape.ground);
+  return landscape;
+}
 
 export const makeSeasons = legacyMakeSeasons as (
   materials: MaterialKit,

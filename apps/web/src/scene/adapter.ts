@@ -11,6 +11,9 @@ import type {
 } from '../types'
 
 type AnyFn = (...args: any[]) => any
+
+/** Smallest camera turn, in degrees, that is forwarded to the compass. */
+const HEADING_STEP_DEGREES = 0.5
 type LooseController = Record<string, any>
 type SceneModule = Record<string, any>
 
@@ -71,7 +74,7 @@ function normalizeSwatches(source: unknown): Swatch[] {
   })
 }
 
-export async function loadSceneExports() {
+async function readSceneExports() {
   const module = (await import('@city-home/scene')) as SceneModule
   return {
     module,
@@ -80,6 +83,25 @@ export async function loadSceneExports() {
     floorSwatches: normalizeSwatches(module.FLOOR_SWATCHES),
     paints: normalizeSwatches(module.PAINTS),
   }
+}
+
+let sceneExports: ReturnType<typeof readSceneExports> | undefined
+
+/**
+ * The app shell and the viewport both wait for the scene module, and the shell
+ * must have read the saved layout before the viewport reports ready: a scene
+ * that is ready first is handed an empty layout, which the editor then saves
+ * over the stored one. Two separate import() promises settle in no fixed
+ * order, so everyone waits on this one.
+ */
+export function loadSceneExports() {
+  if (!sceneExports) {
+    const pending = readSceneExports()
+    sceneExports = pending
+    // A failed load is not remembered, so Retry imports again.
+    pending.catch(() => { if (sceneExports === pending) sceneExports = undefined })
+  }
+  return sceneExports
 }
 
 export async function createSceneController(
@@ -150,12 +172,25 @@ export async function createSceneController(
       : 'The 3D view stopped unexpectedly.'
     events.error?.(new Error(message))
   })
+  // The scene resumed by itself after a recoverable error (a restored WebGL
+  // context); a shell that listens can take its error message down.
+  on('recovered', () => events.recovered?.(undefined))
+  // The compass only needs to move when the camera has visibly turned. One
+  // scratch vector is reused, and the reactive store is written a few times a
+  // second while orbiting instead of on every frame.
+  let headingScratch: { x: number; y: number; z: number } | null = null
+  let lastHeading = Number.NaN
   on('frame', () => {
     const camera = raw.camera
     if (!camera?.getWorldDirection || !events.heading) return
-    const direction = camera.position?.clone?.() ?? { x: 0, y: 0, z: -1 }
+    headingScratch ??= camera.position?.clone?.() ?? { x: 0, y: 0, z: -1 }
+    const direction = headingScratch!
     camera.getWorldDirection(direction)
-    events.heading(Math.atan2(-direction.z, -direction.x) * 180 / Math.PI)
+    const heading = Math.atan2(-direction.z, -direction.x) * 180 / Math.PI
+    const turned = Math.abs(heading - lastHeading)
+    if (turned < HEADING_STEP_DEGREES || 360 - turned < HEADING_STEP_DEGREES) return
+    lastHeading = heading
+    events.heading(heading)
   })
 
   return {
@@ -173,7 +208,10 @@ export async function createSceneController(
     setEditorEnabled: (enabled) => call(raw, ['setEditorEnabled', 'setEditMode'], enabled),
     placeItem: (item) => call(raw, ['placeItem', 'beginPlace', 'addCatalogItem'], item.kind, item.label, item.args),
     updateSelection: (action, value) => call(raw, ['updateSelection', 'editSelection'], action, value),
-    setRoomFinish: (kind, value) => call(raw, ['setRoomFinish', kind === 'floor' ? 'setRoomFloor' : 'beginPaint'], value),
+    // The controller's own method takes the kind first; the older per-kind names take the value alone.
+    setRoomFinish: (kind, value) => typeof raw.setRoomFinish === 'function'
+      ? raw.setRoomFinish(kind, value)
+      : call(raw, [kind === 'floor' ? 'setRoomFloor' : 'beginPaint'], value),
     exitRoom: () => call(raw, ['exitRoom', 'clearRoomFocus']),
     loadLayout: (layout: LayoutDocument) => call(raw, ['loadLayout', 'applyLayout', 'setLayout'], layout),
     getLayout: () => call(raw, ['getLayout', 'exportLayout', 'serializeLayout']) ?? null,

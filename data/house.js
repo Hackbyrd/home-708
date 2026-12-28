@@ -85,10 +85,13 @@ export function buildHouse(M, K) {
     return item;
   }
 
-  function evLight(level, x, y, z, intensity = 14, dist = 24, color = 0xffc98a) {
+  function evLight(level, x, y, z, intensity = 14, dist = 24, color = 0xffc98a, outdoors = false) {
     const l = new THREE.PointLight(color, 0, dist, 1.8);
     l.position.set(x, BASE[level] + y, z);
     l.userData.evening = intensity;
+    // Inside the plan outline but open to the street or the sky (entry recess,
+    // terraces): the scene's light budget ranks these with the facade fixtures.
+    if (outdoors) l.userData.outdoors = true;
     levels[level].add(l);
     evLights.push(l);
   }
@@ -256,7 +259,7 @@ export function buildHouse(M, K) {
     levels[L].add(box(0.75, 10.1, 0.6, M.taupe, -0.05, 4.35, 20.45));
     // ceiling light in the recess
     levels[L].add(box(0.5, 0.12, 0.5, M.warmGlow, 2.4, 9.2, 17.6, false));
-    evLight(L, 2.4, 8.7, 17.6, 7, 9);
+    evLight(L, 2.4, 8.7, 17.6, 7, 9, undefined, true);
     // ---- "the cove": bell-curved standing-seam hood ----
     const hoodG = new THREE.Group();
     hoodG.add(box(2.9, 1.0, 7.7, M.taupe, -0.95, 8.35, 17.6));            // fascia band
@@ -555,7 +558,7 @@ export function buildHouse(M, K) {
     evLight(L, 24.5, 7.5, 6.3, 10);     // living lamps
     evLight(L, 6.8, 7.5, 50.8, 10);     // sun room
     evLight(L, 30.2, 3, 37.5, 9, 14, 0xff9550); // fire glow
-    evLight(L, 22.5, 6, 51.5, 8, 18);   // terrace bistro
+    evLight(L, 22.5, 6, 51.5, 8, 18, undefined, true);   // terrace bistro
   }
 
   // ==================================================================
@@ -812,7 +815,7 @@ export function buildHouse(M, K) {
     lab(L,'Penthouse Loft',12,22);lab(L,'Bedroom #5',16,7);lab(L,'Wet Bar',10,31);
     lab(L,'Outdoor Dining Terrace',7,40);lab(L,'Outdoor Living Terrace',23,38);lab(L,'Sun Terrace',6,51);
     evLight(L,12,8.5,20,12);evLight(L,10,6.5,31,9);evLight(L,16,7,7,8);
-    evLight(L,7,8,40,7);evLight(L,27,5,37,7,15,0xffb16f);
+    evLight(L,7,8,40,7,undefined,undefined,true);evLight(L,27,5,37,7,15,0xffb16f,true);
   }
 
   // ==================================================================
