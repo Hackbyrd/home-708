@@ -3,24 +3,101 @@
   "updated": "2026-12-29",
   "title": "Bid Scope",
   "eyebrow": "Contractor bid scope \u00b7 December 29, 2026",
-  "headline": "Everything to do, by room, timeline and contractor.",
-  "lead": "One scope for three comparable bid packages. Filter by room, floor, timeline, contractor type or bid package.",
+  "headline": "The whole house, organized for three comparable bids.",
+  "lead": "Master view for Jonathan, with a separate visual bid page to send each contractor: whole house, kitchen and baths, or general rooms and closets.",
   "packages": [
     {
       "id": "A",
       "title": "Whole house",
       "detail": "Kitchen + baths + wet bars + laundry + general rooms + closets + non-kitchen/bath cabinets under one accountable prime.",
-      "tone": "good"
+      "tone": "good",
+      "href": "bid-a.html",
+      "audience": "For one accountable design-build prime",
+      "image": "design-library-assets/second-floor-great-room.jpg.webp",
+      "tagline": "One team owns design, construction, permits, schedule and warranty.",
+      "included": [
+        "Kitchen, pantry, five bathrooms, two wet bars and laundry",
+        "Closets, built-ins, general rooms, doors, trim and paint",
+        "Stairs, railings, media sliding door, fifth bedroom and spiral staircase coordination",
+        "Dimensioned drawings, selections, permits/HOA, trades, schedule and warranty"
+      ],
+      "excluded": [
+        "Furniture and appliance supply unless priced as an alternate",
+        "AV/security devices, window-treatment supply and separate flooring scope unless alternate-priced",
+        "Landscaping, garage system, elevator and specialist systems unless listed"
+      ],
+      "proposalRooms": [
+        "Kitchen + pantry",
+        "Five bathrooms",
+        "Two wet bars + laundry",
+        "Closets + built-ins",
+        "General rooms + paint/trim",
+        "Stairs + spiral staircase",
+        "General conditions / coordination"
+      ]
     },
     {
       "id": "B",
       "title": "Kitchen and baths",
-      "detail": "Kitchen, five bathrooms, two wet bars, pantry and laundry technical design and installation."
+      "detail": "Kitchen, five bathrooms, two wet bars, pantry and laundry technical design and installation.",
+      "href": "bid-b.html",
+      "audience": "For kitchen and bath design-build firms",
+      "image": "design-library-assets/second-floor-main-kitchen.jpg.webp",
+      "tagline": "Technical design and installation for every wet room in the house.",
+      "included": [
+        "Kitchen layout, cabinets, counters, sinks and appliance coordination",
+        "Five bathrooms with linear drains, heated floors where listed and NEOREST installation",
+        "Two wet bars, pantry/butler pantry and laundry",
+        "Plumbing/electrical rough-in, tile, glass, mirrors, lighting locations and permits"
+      ],
+      "excluded": [
+        "General-room closets and non-kitchen/bath cabinets",
+        "Furniture, AV/security devices and window-treatment supply",
+        "Flooring outside wet rooms unless alternate-priced"
+      ],
+      "proposalRooms": [
+        "Kitchen",
+        "Pantry / butler pantry",
+        "Owner bathroom",
+        "Guest bathroom",
+        "Half bathroom",
+        "Gym bathroom",
+        "Penthouse bathroom",
+        "Owner wet bar",
+        "Penthouse wet bar",
+        "Laundry"
+      ]
     },
     {
       "id": "C",
       "title": "General rooms and closets",
-      "detail": "Closets, built-ins, general rooms, doors, trim, paint, stairs and non-kitchen/bath cabinets."
+      "detail": "Closets, built-ins, general rooms, doors, trim, paint, stairs and non-kitchen/bath cabinets.",
+      "href": "bid-c.html",
+      "audience": "For GC, millwork and closet firms",
+      "image": "design-library-assets/fourth-floor-penthouse-loft.jpg.webp",
+      "tagline": "Closets, built-ins and every general room outside kitchen and baths.",
+      "included": [
+        "Owner closet, bedroom closets and entry closet",
+        "Built-ins, wall units, floating shelves and non-kitchen/bath cabinets",
+        "Doors, trim, paint, stairs/railings, media sliding door and fireplace surrounds",
+        "Fifth-bedroom build-out and spiral staircase coordination"
+      ],
+      "excluded": [
+        "Kitchen, bathrooms, wet bars, pantry and laundry",
+        "Furniture and appliance supply",
+        "AV/security devices, shades/drapes supply and separate flooring scope unless alternate-priced"
+      ],
+      "proposalRooms": [
+        "Owner closet",
+        "Bedroom closets",
+        "Entry closet",
+        "Built-ins + wall units",
+        "General rooms + paint/trim",
+        "Stairs + railings",
+        "Media room sliding door",
+        "Fifth bedroom",
+        "Spiral staircase"
+      ]
     },
     {
       "id": "Separate / specialist",
