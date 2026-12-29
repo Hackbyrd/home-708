@@ -18,7 +18,7 @@ const reviewFiles = [
   'floor-one-design-review.html', 'floor-two-design-review.html',
   'floor-three-design-review.html', 'floor-four-design-review.html',
 ]
-const reviewDirectories = ['design-review-assets', 'design-library-assets', 'current-furniture-assets', 'stone-linen-assets', 'cocoa-chrome-assets', 'interior-guide-assets', 'mineral-walnut-stone-assets', 'remodeling-plan-assets']
+const reviewDirectories = ['design-review-assets', 'design-library-assets', 'current-furniture-assets', 'stone-linen-assets', 'cocoa-chrome-assets', 'interior-guide-assets', 'mineral-walnut-stone-assets', 'remodeling-plan-assets', 'bid-scope-assets']
 const collectedMineralFiles = ['collected-mineral.html', 'collected-mineral-overview.html', 'collected-mineral-build-book.html', 'collected-mineral-furniture.html']
 const cocoaChromeOwnedFiles = ['cocoa-chrome-furniture.html']
 async function cocoaChromeOwnedReady() {

@@ -67,6 +67,8 @@ owner's to-do doc) and the product tiers in `docs/remodeling-plan-products.json`
 Edit either file and run `npm run build:remodeling-plan` to regenerate the page.
 The **Bids** button and nav link open `bid-scope.html`: the redacted contractor
 bid scope organized by room, timeline, contractor type and Bid A/B/C package.
+Its source data lives in `docs/bid-scope.json`; edit that file and run
+`npm run build:bid-scope` to regenerate the page and its assets.
 New product research goes through `node scripts/import-remodeling-products.mjs
 <folder>`, which merges the research JSON files and stores a small webp of each
 product under `docs/remodeling-plan-assets/products/`.
