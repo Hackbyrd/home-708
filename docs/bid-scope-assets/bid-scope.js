@@ -82,7 +82,7 @@ document.querySelector('[data-copy-proposal]')?.addEventListener('click', async 
   });
   const status = document.querySelector('.copy-status');
   try {
-    await navigator.clipboard.writeText(lines.join('\n'));
+    await window.navigator.clipboard.writeText(lines.join('\n'));
     if (status) status.textContent = 'Proposal summary copied. Paste it into your email or proposal.';
   } catch {
     if (status) status.textContent = lines.join(' · ');
