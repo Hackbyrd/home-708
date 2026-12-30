@@ -1,59 +1,31 @@
 {
-  "version": "BS-01",
+  "version": "RS-01",
   "updated": "2026-12-29",
-  "title": "Bid Scope",
-  "eyebrow": "Contractor bid scope \u00b7 December 29, 2026",
-  "headline": "The whole house, organized for three comparable bids.",
-  "lead": "Master view for Jonathan, with a separate visual bid page to send each contractor: whole house, kitchen and baths, or general rooms and closets.",
+  "title": "Renovation Scope",
+  "eyebrow": "Renovation scope \u00b7 December 29, 2026",
+  "headline": "One house, clear roles, one cabinetry proposal.",
+  "lead": "Design direction and furniture, one company for cabinetry, closets, rooms, kitchen and bath, a construction team for building work, project coordination, and specialists where needed.",
   "packages": [
     {
-      "id": "A",
-      "title": "Whole house",
-      "detail": "Kitchen + baths + wet bars + laundry + general rooms + closets + non-kitchen/bath cabinets under one accountable prime.",
-      "tone": "good",
-      "href": "bid-a.html",
-      "audience": "For one accountable design-build prime",
-      "image": "design-library-assets/second-floor-great-room.jpg.webp",
-      "tagline": "One team owns design, construction, permits, schedule and warranty.",
-      "included": [
-        "Kitchen, pantry, five bathrooms, two wet bars and laundry",
-        "Closets, built-ins, general rooms, doors, trim and paint",
-        "Stairs, railings, media sliding door, fifth bedroom and spiral staircase coordination",
-        "Dimensioned drawings, selections, permits/HOA, trades, schedule and warranty"
-      ],
-      "excluded": [
-        "Furniture and appliance supply unless priced as an alternate",
-        "AV/security devices, window-treatment supply and separate flooring scope unless alternate-priced",
-        "Landscaping, garage system, elevator and specialist systems unless listed"
-      ],
-      "proposalRooms": [
-        "Kitchen + pantry",
-        "Five bathrooms",
-        "Two wet bars + laundry",
-        "Closets + built-ins",
-        "General rooms + paint/trim",
-        "Stairs + spiral staircase",
-        "General conditions / coordination"
-      ]
-    },
-    {
-      "id": "B",
-      "title": "Kitchen and baths",
-      "detail": "Kitchen, five bathrooms, two wet bars, pantry and laundry technical design and installation.",
-      "href": "bid-b.html",
-      "audience": "For kitchen and bath design-build firms",
+      "id": "Cabinetry",
+      "title": "Whole-Home Cabinetry Proposal",
+      "detail": "Cabinetry, closets, built-ins and rooms, kitchen, five bathrooms, two wet bars, pantry and laundry under one proposal.",
+      "href": "cabinetry-proposal.html",
+      "audience": "Cabinetry, Closets, Kitchen & Bath",
       "image": "design-library-assets/second-floor-main-kitchen.jpg.webp",
-      "tagline": "Technical design and installation for every wet room in the house.",
+      "tagline": "Design, supply and install the cabinetry and millwork for the whole house, coordinated with design, construction and specialists.",
       "included": [
-        "Kitchen layout, cabinets, counters, sinks and appliance coordination",
-        "Five bathrooms with linear drains, heated floors where listed and NEOREST installation",
-        "Two wet bars, pantry/butler pantry and laundry",
-        "Plumbing/electrical rough-in, tile, glass, mirrors, lighting locations and permits"
+        "Kitchen and pantry/butler-pantry cabinetry, counters, sinks and appliance-panel coordination",
+        "Five bathrooms: vanities, fixtures coordination, linear drains, heated floors where listed, glass, mirrors and NEOREST installation",
+        "Two wet bars and laundry cabinetry",
+        "Owner, bedroom and entry closets; built-ins, wall units, floating shelves and room millwork",
+        "Dimensioned drawings/elevations, selections schedule, materials/hardware specification, delivery and installation"
       ],
       "excluded": [
-        "General-room closets and non-kitchen/bath cabinets",
-        "Furniture, AV/security devices and window-treatment supply",
-        "Flooring outside wet rooms unless alternate-priced"
+        "Design-direction and furniture supply",
+        "Construction-team/GC work: flooring, spiral staircase, staircase/railings, general lighting/chandelier hanging, extra bi-fold door work and whole-house water filtration installation, unless explicitly alternate-priced",
+        "AV, shades, appliance supply, HVAC/garage/elevator and other specialist systems unless explicitly alternate-priced; whole-house water filtration equipment vendor is hardware-only/separate unless the construction/GC proposal states equipment is included; construction team provides its licensed plumber to install it, and cabinetry scope is limited to coordinating sink/RO rough-ins where listed",
+        "Any demo, framing, plumbing, electrical, tile, paint, permit or inspection work not expressly accepted in writing"
       ],
       "proposalRooms": [
         "Kitchen",
@@ -65,53 +37,24 @@
         "Penthouse bathroom",
         "Owner wet bar",
         "Penthouse wet bar",
-        "Laundry"
-      ]
-    },
-    {
-      "id": "C",
-      "title": "General rooms and closets",
-      "detail": "Closets, built-ins, general rooms, doors, trim, paint, stairs and non-kitchen/bath cabinets.",
-      "href": "bid-c.html",
-      "audience": "For GC, millwork and closet firms",
-      "image": "design-library-assets/fourth-floor-penthouse-loft.jpg.webp",
-      "tagline": "Closets, built-ins and every general room outside kitchen and baths.",
-      "included": [
-        "Owner closet, bedroom closets and entry closet",
-        "Built-ins, wall units, floating shelves and non-kitchen/bath cabinets",
-        "Doors, trim, paint, stairs/railings, media sliding door and fireplace surrounds",
-        "Fifth-bedroom build-out and spiral staircase coordination"
-      ],
-      "excluded": [
-        "Kitchen, bathrooms, wet bars, pantry and laundry",
-        "Furniture and appliance supply",
-        "AV/security devices, shades/drapes supply and separate flooring scope unless alternate-priced"
-      ],
-      "proposalRooms": [
+        "Laundry",
         "Owner closet",
         "Bedroom closets",
         "Entry closet",
         "Built-ins + wall units",
-        "General rooms + paint/trim",
-        "Stairs + railings",
-        "Media room sliding door",
-        "Fifth bedroom",
-        "Spiral staircase"
+        "General-room millwork",
+        "Design / drawings / coordination"
       ]
-    },
-    {
-      "id": "Separate / specialist",
-      "title": "Flooring, AV, design and vendors",
-      "detail": "Flooring, AV/security/lighting/shades, design/furniture, appliances, garage, HVAC, water, landscaping and elevator must be excluded or alternate-priced in A/B/C.",
-      "tone": "warn"
     }
   ],
   "rules": [
-    "Compare A vs. B + C + coordination. A is not automatically cheaper; it buys one accountable prime.",
-    "Require room-by-room price, drawings, selections, inclusions, exclusions, allowances in dollars, alternates, permits/HOA owner, schedule, milestones, warranty and change-order markup.",
+    "Price every room separately; a single lump sum is not comparable.",
+    "State in writing who owns demo, framing, plumbing, electrical, tile, paint, permits and inspections. Silence means excluded.",
+    "Provide legal entity, MHIC license, insurance, materials and hardware specification, warranty including labor, references, schedule, deposit/payment milestones, exclusions, allowances and change-order markup.",
     "Owner-supplied appliances, toilets, fixtures, lights and furniture need receiving, inspection, storage, installation and warranty boundaries in writing.",
-    "No fixed-price award before design consultation, dimensioned drawings and selections. A number before that is a preliminary guess.",
-    "Security and access details will be provided separately to the selected specialist."
+    "No fixed-price award before site measurement, dimensioned drawings and selections. A number before that is preliminary.",
+    "Extra construction door work is priced as a separate alternate/line item, not buried in cabinetry pricing.",
+    "Whole-house water filtration installation is on the construction/GC end, not the cabinetry company and not a separate owner-hired plumber. Construction team provides its licensed plumber as part of remodel plumbing, including permit/inspection if required and warranty for plumbing work. Equipment vendor is hardware-only/separate unless the GC proposal states equipment is included; cabinetry proposal must state any sink/RO rough-in coordination included or excluded."
   ],
   "appliances": [
     {
@@ -188,7 +131,7 @@
       "floor": "All floors",
       "timeline": "Now: decide and test",
       "contractor": "Owner / Muse",
-      "bid": "A/B/C",
+      "bid": "Coordination",
       "title": "Freeze one master scope and bid form",
       "detail": "Every bidder prices the same drawings, selections, exclusions, allowances, alternates, schedule, warranty and owner-supplied list.",
       "status": "Decided"
@@ -207,30 +150,10 @@
       "room": "Whole house",
       "floor": "All floors",
       "timeline": "Design and bid",
-      "contractor": "Design-build / GC",
-      "bid": "A",
-      "title": "Bid A: whole-house accountable prime",
-      "detail": "Kitchen, baths, wet bars, laundry, general rooms, closets and non-kitchen/bath cabinets under one contract. Exclude furniture, appliance supply, AV/security devices, window-treatment supply and separate flooring scope unless priced as alternates.",
-      "status": "Proposed"
-    },
-    {
-      "room": "Whole house",
-      "floor": "All floors",
-      "timeline": "Design and bid",
-      "contractor": "Owner / Muse",
-      "bid": "A/B/C",
-      "title": "Compare A against B + C honestly",
-      "detail": "A should equal B + C + general conditions/coordination. Require deduct alternates so split awards do not double-count supervision, permits, dumpsters, protection or punch-list work.",
-      "status": "Decided"
-    },
-    {
-      "room": "Whole house",
-      "floor": "All floors",
-      "timeline": "Design and bid",
       "contractor": "Interior design",
-      "bid": "Specialist",
-      "title": "Design direction and room caps",
-      "detail": "Design team provides look/furniture/lighting direction. Technical drawings, construction pricing, permits and budget control must be owned by A/B/C lead.",
+      "bid": "Design",
+      "title": "Design direction and selections",
+      "detail": "Design team provides look/furniture/lighting direction. Technical drawings, construction pricing, permits and technical ownership must be stated in writing.",
       "status": "Open"
     },
     {
@@ -238,30 +161,10 @@
       "floor": "Floor 2",
       "timeline": "Design and bid",
       "contractor": "Kitchen/bath",
-      "bid": "B",
+      "bid": "Cabinetry",
       "title": "Kitchen layout and cabinetry",
       "detail": "Waterworks-direction look; cabinet supplier undecided. Dimensioned plan, pantry/butler flow, island seating, trash/recycling, coffee and appliance cutouts.",
       "status": "Open"
-    },
-    {
-      "room": "General rooms and closets",
-      "floor": "Floors 1-4",
-      "timeline": "Design and bid",
-      "contractor": "Millwork / GC",
-      "bid": "C",
-      "title": "Bid C: general rooms, closets and non-kitchen/bath cabinets",
-      "detail": "Closets, built-ins, wall units, shelves, doors, trim, paint, stairs/railings, media sliding door, fireplace surrounds and general-room carpentry.",
-      "status": "Proposed"
-    },
-    {
-      "room": "Kitchen and baths",
-      "floor": "Floors 1-4",
-      "timeline": "Design and bid",
-      "contractor": "Kitchen/bath design-build",
-      "bid": "B",
-      "title": "Bid B: kitchen, baths, wet bars and laundry",
-      "detail": "Design, cabinets, counters, tile, plumbing/electrical rough-in, fixtures, glass, mirrors, lighting locations, permits and installation. Appliances owner-supplied unless alternate says otherwise.",
-      "status": "Proposed"
     },
     {
       "room": "Whole house",
@@ -327,10 +230,10 @@
       "room": "Whole house",
       "floor": "All floors",
       "timeline": "Rough-in: walls open",
-      "contractor": "Security / AV",
+      "contractor": "Access / AV specialist",
       "bid": "Specialist",
-      "title": "Security and access",
-      "detail": "Security and access rough-in by specialist; device locations and system details provided separately.",
+      "title": "Access systems",
+      "detail": "Access systems rough-in by specialist; system details provided separately to the selected specialist.",
       "status": "Open"
     },
     {
@@ -338,8 +241,8 @@
       "floor": "Floor 1",
       "timeline": "Rough-in: walls open",
       "contractor": "GC / mechanical",
-      "bid": "A/C",
-      "title": "Stair, mechanical and hidden-storage coordination",
+      "bid": "Construction",
+      "title": "Stair, mechanical and storage coordination",
       "detail": "Metal railings, lighting, access panels and service clearances.",
       "status": "Open"
     },
@@ -368,7 +271,7 @@
       "floor": "Floor 2",
       "timeline": "Rough-in: walls open",
       "contractor": "Kitchen/bath / MEP",
-      "bid": "B",
+      "bid": "Cabinetry",
       "title": "Kitchen rough-in",
       "detail": "Gas/electric for range, dedicated circuits, plumbed steam water/drain, hood duct/makeup air, pot filler, sink plumbing, RO, disposal, cabinet lighting and Lutron zones.",
       "status": "Open"
@@ -378,7 +281,7 @@
       "floor": "Floor 1",
       "timeline": "Structure",
       "contractor": "GC / millwork",
-      "bid": "C",
+      "bid": "Construction",
       "title": "Sliding door and gym conversion",
       "detail": "Sliding door, impact-resistant gym floor, mirrors/storage, TV wall and cardio layout.",
       "status": "Open"
@@ -388,7 +291,7 @@
       "floor": "Floor 2",
       "timeline": "Structure",
       "contractor": "GC / outdoor",
-      "bid": "C/Specialist",
+      "bid": "Construction",
       "title": "Terrace finishes, grill/heater rough-in and outdoor living",
       "detail": "Waterproofing first; gas/electric, outlets, lighting, speakers, TV placement/sun exposure, heater clearance and furniture.",
       "status": "Open"
@@ -398,7 +301,7 @@
       "floor": "Floor 4",
       "timeline": "Structure",
       "contractor": "GC / millwork",
-      "bid": "C",
+      "bid": "Construction",
       "title": "Fifth-bedroom build-out",
       "detail": "Partition, door, closet, egress, HVAC, lighting, shades and furniture.",
       "status": "Open"
@@ -408,7 +311,7 @@
       "floor": "Floor 4",
       "timeline": "Structure",
       "contractor": "GC / outdoor",
-      "bid": "C/Specialist",
+      "bid": "Construction",
       "title": "Terraces and outdoor rooms",
       "detail": "Waterproofing, spiral-stair connection, outlets, lighting, speakers, heaters, outdoor TV/sun exposure and furniture.",
       "status": "Open"
@@ -418,7 +321,7 @@
       "floor": "Floors 3-4 / exterior",
       "timeline": "Structure",
       "contractor": "GC / structural / HOA",
-      "bid": "C",
+      "bid": "Construction",
       "title": "Outdoor spiral staircase",
       "detail": "Same-model drawings, HOA approval, engineering, third-floor wall opening, metal railings and itemized price. Do during remodel or not at all.",
       "status": "Open"
@@ -428,9 +331,9 @@
       "floor": "Floor 1",
       "timeline": "Kitchen/bath install",
       "contractor": "Kitchen/bath",
-      "bid": "B",
+      "bid": "Cabinetry",
       "title": "Full bathroom remodel",
-      "detail": "RH-direction vanity/fixtures, linear shower drain, solid-brass ceramic-disc valves, anti-fog mirror, heated towel bar, foot-water dispenser if feasible, TOTO NEOREST AS.",
+      "detail": "Design-direction vanity/fixtures, linear shower drain, solid-brass ceramic-disc valves, anti-fog mirror, heated towel bar, foot-water dispenser if feasible, TOTO NEOREST AS.",
       "status": "Open"
     },
     {
@@ -438,7 +341,7 @@
       "floor": "Floor 2",
       "timeline": "Kitchen/bath install",
       "contractor": "Kitchen/bath",
-      "bid": "B",
+      "bid": "Cabinetry",
       "title": "Powder room remodel",
       "detail": "Waterworks-direction fixtures, TOTO NEOREST LS matte white, anti-fog mirror, heated towel bar if space allows, burnished-brass direction.",
       "status": "Open"
@@ -458,7 +361,7 @@
       "floor": "Floor 2",
       "timeline": "Kitchen/bath install",
       "contractor": "Kitchen/bath",
-      "bid": "B",
+      "bid": "Cabinetry",
       "title": "Sinks and water at kitchen",
       "detail": "Main sink: The Galley workstation direction. Side sink brand open: Waterworks/Kallista/Kohler. Zip/instant hot-cold, RO, glass rinser, soap and disposal locations to lock before counters.",
       "status": "Open"
@@ -468,7 +371,7 @@
       "floor": "Floor 3",
       "timeline": "Kitchen/bath install",
       "contractor": "Kitchen/bath",
-      "bid": "B",
+      "bid": "Cabinetry",
       "title": "Guest bathroom remodel",
       "detail": "Waterworks-direction fixtures, heated floors, linear drain, TOTO NEOREST AS, anti-fog mirror and heated towel bar.",
       "status": "Open"
@@ -478,7 +381,7 @@
       "floor": "Floor 3",
       "timeline": "Kitchen/bath install",
       "contractor": "Kitchen/bath / appliance",
-      "bid": "B",
+      "bid": "Cabinetry",
       "title": "Laundry room and machines",
       "detail": "Top-load only, bedding capacity first. Compare Speed Queen pair against LG WT8600CB + DLEX8600BE matte black pair after width, fuel, venting, outlet, leak pan/sensors and delivered/install terms.",
       "status": "Open"
@@ -488,7 +391,7 @@
       "floor": "Floor 3",
       "timeline": "Kitchen/bath install",
       "contractor": "Kitchen/bath",
-      "bid": "B",
+      "bid": "Cabinetry",
       "title": "Owner bathroom remodel",
       "detail": "Waterworks-direction fixtures, heated floors, linear shower drain, TOTO NEOREST LS matte white, anti-fog mirrors, heated towel bar, foot-water dispenser if feasible, spare cartridges/hoses/aerators.",
       "status": "Open"
@@ -498,9 +401,9 @@
       "floor": "Floor 3",
       "timeline": "Kitchen/bath install",
       "contractor": "Kitchen/bath",
-      "bid": "B",
+      "bid": "Cabinetry",
       "title": "Owner-suite wet bar",
-      "detail": "RH-direction cabinetry, sink, RO/instant water, disposal, lighting and beverage fridge. Owner-selected Sub-Zero DEU2450BG/L wet-bar beverage center; confirm which wet bar it serves.",
+      "detail": "Design-direction cabinetry, sink, RO/instant water, disposal, lighting and beverage fridge. Owner-selected Sub-Zero DEU2450BG/L wet-bar beverage center; confirm which wet bar it serves.",
       "status": "Quoted"
     },
     {
@@ -508,9 +411,9 @@
       "floor": "Floor 4",
       "timeline": "Kitchen/bath install",
       "contractor": "Kitchen/bath",
-      "bid": "B",
+      "bid": "Cabinetry",
       "title": "Penthouse bathroom remodel",
-      "detail": "RH-direction vanity/fixtures, linear drain, TOTO NEOREST AS, anti-fog mirror and heated towel bar.",
+      "detail": "Design-direction vanity/fixtures, linear drain, TOTO NEOREST AS, anti-fog mirror and heated towel bar.",
       "status": "Open"
     },
     {
@@ -518,9 +421,9 @@
       "floor": "Floor 4",
       "timeline": "Kitchen/bath install",
       "contractor": "Kitchen/bath",
-      "bid": "B",
+      "bid": "Cabinetry",
       "title": "Penthouse wet bar",
-      "detail": "RH-direction cabinetry, sink, RO/instant water, disposal, lighting and beverage fridge; confirm whether second beverage center is needed beyond quoted wet-bar unit.",
+      "detail": "Design-direction cabinetry, sink, RO/instant water, disposal, lighting and beverage fridge; confirm whether second beverage center is needed beyond quoted wet-bar unit.",
       "status": "Open"
     },
     {
@@ -528,7 +431,7 @@
       "floor": "Floor 1",
       "timeline": "Millwork install",
       "contractor": "Closet / millwork",
-      "bid": "C",
+      "bid": "Cabinetry",
       "title": "Entry/jacket closet",
       "detail": "Hanging, shelves, drawers, lighting and concealed storage.",
       "status": "Open"
@@ -538,7 +441,7 @@
       "floor": "Floor 2",
       "timeline": "Millwork install",
       "contractor": "Kitchen/bath / millwork",
-      "bid": "B",
+      "bid": "Cabinetry",
       "title": "Pantry and butler-pantry cabinetry",
       "detail": "Base drawers accessible without leaning to floor cabinets, interior/under-cabinet/floor lighting, small-appliance storage and beverage/ice locations.",
       "status": "Open"
@@ -548,7 +451,7 @@
       "floor": "Floor 3",
       "timeline": "Millwork install",
       "contractor": "Closet / millwork",
-      "bid": "C",
+      "bid": "Cabinetry",
       "title": "Owner-suite closet",
       "detail": "Same-scope closet bids; lighting, drawers, hanging, island/seating if space, mirrors and hardware.",
       "status": "Open"
@@ -558,17 +461,17 @@
       "floor": "All floors",
       "timeline": "Finishes",
       "contractor": "Furniture",
-      "bid": "Specialist",
+      "bid": "Design",
       "title": "Furniture sourcing",
-      "detail": "RH, Arhaus, Crate & Barrel, Wayfair and Herman Miller by room; reuse second office, bedrooms 2/3, owner retreat and part of gym. Outdoor furniture is owner-supplied.",
+      "detail": "Furniture by room; reuse second office, bedrooms 2/3, owner retreat and part of gym. Outdoor furniture is owner-supplied.",
       "status": "Open"
     },
     {
       "room": "Entry and hall",
       "floor": "Floor 1",
       "timeline": "Finishes",
-      "contractor": "RH / GC",
-      "bid": "C",
+      "contractor": "Design / construction",
+      "bid": "Design",
       "title": "Entrance design, lighting and furniture",
       "detail": "Statement lighting direction, wall treatment, console/art and durable entry finishes.",
       "status": "Open"
@@ -578,9 +481,9 @@
       "floor": "Floor 1",
       "timeline": "Finishes",
       "contractor": "Millwork / furniture",
-      "bid": "C",
+      "bid": "Cabinetry",
       "title": "Office built-ins and furniture",
-      "detail": "RH/Arhaus/Crate & Barrel/Wayfair/Herman Miller options; confirm desk orientation and storage.",
+      "detail": "Furniture options; confirm desk orientation and storage.",
       "status": "Open"
     },
     {
@@ -588,7 +491,7 @@
       "floor": "Floor 1",
       "timeline": "Finishes",
       "contractor": "Furniture / millwork",
-      "bid": "C",
+      "bid": "Cabinetry",
       "title": "Reuse furniture and add only missing built-ins",
       "detail": "Existing furniture reused; desk facing west wall or plan layout, not south-facing.",
       "status": "Decided"
@@ -597,8 +500,8 @@
       "room": "Dining room",
       "floor": "Floor 2",
       "timeline": "Finishes",
-      "contractor": "RH / GC",
-      "bid": "C",
+      "contractor": "Design / construction",
+      "bid": "Design",
       "title": "Dining room",
       "detail": "Linen/alabaster fixture over table, wall treatment, curtains/shades and furniture.",
       "status": "Open"
@@ -607,8 +510,8 @@
       "room": "Great hall",
       "floor": "Floor 2",
       "timeline": "Finishes",
-      "contractor": "RH / GC",
-      "bid": "C",
+      "contractor": "Design / construction",
+      "bid": "Design",
       "title": "Great hall statement space",
       "detail": "Statement ceiling fixture, wall treatment, art lighting, furniture and window treatments.",
       "status": "Open"
@@ -617,8 +520,8 @@
       "room": "Living room",
       "floor": "Floor 2",
       "timeline": "Finishes",
-      "contractor": "RH / furniture",
-      "bid": "C",
+      "contractor": "Design / furniture",
+      "bid": "Design",
       "title": "Living room and future piano space",
       "detail": "Quiet ceiling, trimless wall-washers/cove/sconces/lamps, UV film, humidity control and furniture layout. Steinway is later/outside current budget.",
       "status": "Open"
@@ -627,8 +530,8 @@
       "room": "Sunroom",
       "floor": "Floor 2",
       "timeline": "Finishes",
-      "contractor": "RH / GC",
-      "bid": "C",
+      "contractor": "Design / construction",
+      "bid": "Design",
       "title": "Sunroom",
       "detail": "Furniture, shades, lighting, outdoor view and thermal comfort.",
       "status": "Open"
@@ -638,7 +541,7 @@
       "floor": "Floor 3",
       "timeline": "Finishes",
       "contractor": "Furniture / closet",
-      "bid": "C",
+      "bid": "Cabinetry",
       "title": "Bedroom 2 closet and finish",
       "detail": "Reuse furniture; closet system, lighting, shades/curtains and paint.",
       "status": "Decided"
@@ -648,7 +551,7 @@
       "floor": "Floor 3",
       "timeline": "Finishes",
       "contractor": "Furniture / closet",
-      "bid": "C",
+      "bid": "Cabinetry",
       "title": "Bedroom 3 closet and finish",
       "detail": "Reuse furniture; closet system, lighting, shades/curtains and paint.",
       "status": "Decided"
@@ -657,8 +560,8 @@
       "room": "Owner suite",
       "floor": "Floor 3",
       "timeline": "Finishes",
-      "contractor": "RH / millwork",
-      "bid": "C",
+      "contractor": "Design / millwork",
+      "bid": "Design",
       "title": "Owner bedroom and retreat",
       "detail": "Reuse retreat furniture; statement/quiet ceiling lighting, bedside sconces, curtains/shades, wall treatment and TV/display locations.",
       "status": "Open"
@@ -668,7 +571,7 @@
       "floor": "Floor 3",
       "timeline": "Finishes",
       "contractor": "GC / lighting",
-      "bid": "C",
+      "bid": "Construction",
       "title": "Hall lighting, art and trim",
       "detail": "Trimless wall-washers, stair/toe-kick lighting, paint/trim and art locations.",
       "status": "Open"
@@ -677,8 +580,8 @@
       "room": "Penthouse loft",
       "floor": "Floor 4",
       "timeline": "Finishes",
-      "contractor": "RH / GC",
-      "bid": "C",
+      "contractor": "Design / construction",
+      "bid": "Design",
       "title": "Penthouse loft statement space",
       "detail": "Large sculptural fixture, furniture, TV/art, curtains/shades and entertaining layout.",
       "status": "Open"
@@ -700,7 +603,7 @@
       "contractor": "Fireplace specialist",
       "bid": "Specialist",
       "title": "Fireplaces",
-      "detail": "Inspect fuel, venting and liners for both fireplaces; insert/install specialist plus GC/RH surround and mantel.",
+      "detail": "Inspect fuel, venting and liners for both fireplaces; insert/install specialist plus construction/design surround and mantel.",
       "status": "Open"
     },
     {
@@ -708,9 +611,9 @@
       "floor": "All floors",
       "timeline": "Systems and commissioning",
       "contractor": "Flooring contractor",
-      "bid": "Specialist",
+      "bid": "Construction",
       "title": "Flooring all four levels",
-      "detail": "Flooring scope to define separately: material, subfloor, stairs, transitions, heated-floor coordination, protection and schedule. Exclude from A/B/C or price as alternate to avoid double-counting.",
+      "detail": "Flooring scope to define separately: material, subfloor, stairs, transitions, heated-floor coordination, protection and schedule. Construction-team scope; exclude from cabinetry proposal or price as alternate to avoid double-counting.",
       "status": "Open"
     },
     {
@@ -758,7 +661,7 @@
       "floor": "All floors",
       "timeline": "Systems and commissioning",
       "contractor": "GC / painter",
-      "bid": "Specialist",
+      "bid": "Construction",
       "title": "Paint, trim and doors",
       "detail": "Paint all walls after dust; trim, taller owner doors if selected, hardware and touch-up kit.",
       "status": "Open"
@@ -787,10 +690,10 @@
       "room": "Whole house",
       "floor": "All floors",
       "timeline": "Systems and commissioning",
-      "contractor": "Water / plumbing",
-      "bid": "Specialist",
-      "title": "Water treatment",
-      "detail": "Whole-house carbon for chlorine/chloramine; softener only if test shows hardness, salt-free conditioner as lower-maintenance alternative; RO at kitchen/wet bars; leak detection/auto shutoff and sensors.",
+      "contractor": "Construction / GC plumbing",
+      "bid": "Construction",
+      "title": "Whole-house water filtration installation (GC)",
+      "detail": "Installed on the construction/GC end through the construction team's licensed plumber as part of remodel plumbing; owner does not hire a separate plumber unless GC cannot/will not include it in writing. GC installation includes main-line tie-in, bypass, sediment pre-filter, carbon and softener/conditioner if selected, drain, pressure check, leak pan/sensors/auto-shutoff coordination, startup/flush, service access, permit/inspection if required and warranty for plumbing work. Equipment vendor is hardware-only/separate unless the GC proposal states equipment is included. Cabinetry company excludes filtration supply/install except coordinating sink/RO rough-ins where listed.",
       "status": "Open"
     },
     {
@@ -818,10 +721,43 @@
       "floor": "All floors",
       "timeline": "Move-in",
       "contractor": "Owner / GC",
-      "bid": "A/B/C",
+      "bid": "Coordination",
       "title": "Spares, binder and warranty registration",
       "detail": "Spare cartridges/hoses/aerators, 10% extra tile by batch, cabinet hardware, touch-up paint, manuals, model numbers, paint colors, contractor contacts and Sub-Zero/Wolf/Cove warranty registration.",
       "status": "Open"
+    },
+    {
+      "room": "Patios / French doors",
+      "floor": "Floors 2 and 4",
+      "timeline": "Design + construction",
+      "contractor": "Construction / GC",
+      "bid": "Construction",
+      "title": "Extra GC work: 4-door custom bi-fold doors",
+      "detail": "4-door custom bi-fold doors for the 2nd-floor patio, 4th-floor patio and 4th-floor French doors to reduce swing space and increase walk-through area. Price as a separate alternate/line item. Confirm opening measurements, structural/header and track support, threshold, weatherproofing, egress, HOA/permit impact, hardware, and screens/shades coordination.",
+      "status": "Alternate / line item"
+    }
+  ],
+  "roles": [
+    {
+      "title": "Design direction & furniture",
+      "detail": "Overall look, palette, furniture, lighting direction and styling. Technical cabinetry drawings and construction pricing sit with the teams below."
+    },
+    {
+      "title": "Cabinetry, closets, kitchen & bath",
+      "detail": "One company designs, supplies and installs cabinetry, closets, built-ins, kitchen, bathrooms, wet bars, pantry and laundry millwork.",
+      "href": "cabinetry-proposal.html"
+    },
+    {
+      "title": "Construction",
+      "detail": "Flooring, spiral staircase, staircase and railings, lighting installation and chandeliers, whole-house water filtration installation through its licensed plumber, plus agreed building work and extra door work."
+    },
+    {
+      "title": "Project coordination",
+      "detail": "Owner-representative coordination: scope control, schedule, selections, allowances, change orders, punch list and handover binder."
+    },
+    {
+      "title": "Specialists",
+      "detail": "AV, shades, appliances, HVAC, garage, fireplace, elevator and exterior systems as separate coordinated packages. Water-filtration equipment vendor is hardware-only/separate unless included in GC proposal; installation is construction/GC scope through its licensed plumber."
     }
   ]
 }

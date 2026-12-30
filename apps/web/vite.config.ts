@@ -12,7 +12,7 @@ import { stampLibraryNavigation } from './library-navigation'
 const devPort = Number(process.env.VITE_DEV_PORT ?? 5173)
 const repo = fileURLToPath(new URL('../../', import.meta.url))
 const reviewFiles = [
-  'renders.html', 'current-furniture.html', 'model-home.html', 'mineral-walnut.html', 'cocoa-chrome-overview.html', 'explorations.html', 'house-design-review.html', 'interior-design-guide.html', 'mineral-walnut-budget.html', 'mineral-walnut-roadmap.html', 'mineral-walnut-stone-studies.html', 'remodeling-plan.html', 'bid-scope.html', 'bid-a.html', 'bid-b.html', 'bid-c.html',
+  'renders.html', 'current-furniture.html', 'model-home.html', 'mineral-walnut.html', 'cocoa-chrome-overview.html', 'explorations.html', 'house-design-review.html', 'interior-design-guide.html', 'mineral-walnut-budget.html', 'mineral-walnut-roadmap.html', 'mineral-walnut-stone-studies.html', 'remodeling-plan.html', 'bid-scope.html', 'cabinetry-proposal.html', 'bid-a.html', 'bid-b.html', 'bid-c.html',
   'room-design-book.html', 'daylight-modern-build-guide.html', 'bedroom-personalities-r03-preview.jpg',
   'stone-linen.html', 'stone-linen-build-book.html', 'cocoa-chrome.html', 'cocoa-chrome-build-book.html',
   'floor-one-design-review.html', 'floor-two-design-review.html',

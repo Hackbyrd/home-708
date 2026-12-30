@@ -19,7 +19,7 @@ export function initializeDesignLibraryHeader(scope = document) {
     ? 'explorations'
     : pathname === '/mineral-walnut-roadmap' ? 'move-in'
       : pathname === '/remodeling-plan' ? 'remodel'
-        : ['/bid-scope', '/bid-a', '/bid-b', '/bid-c'].includes(pathname) ? 'bids' : 'designs';
+        : ['/bid-scope', '/cabinetry-proposal', '/bid-a', '/bid-b', '/bid-c'].includes(pathname) ? 'scope' : 'designs';
   header.querySelectorAll('[data-library-section]').forEach(link => {
     if (link.dataset.librarySection === section) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');

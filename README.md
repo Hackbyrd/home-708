@@ -65,12 +65,14 @@ product cards with pictures and links, the Sonos zone plan and the dealer
 notes. The plan itself lives in `docs/remodeling-plan.json` (seeded from the
 owner's to-do doc) and the product tiers in `docs/remodeling-plan-products.json`.
 Edit either file and run `npm run build:remodeling-plan` to regenerate the page.
-The **Bids** button and nav link open `bid-scope.html`: the redacted contractor
-bid scope organized by room, timeline, contractor type and Bid A/B/C package.
-The master page links to separate contractor pages `bid-a.html`, `bid-b.html`
-and `bid-c.html`, each with floor plans, room cards, scope checklist and
-proposal form. Source data lives in `docs/bid-scope.json`; edit that file and
-run `npm run build:bid-scope` to regenerate all four pages and their assets.
+The **Scope** button and nav link open `bid-scope.html`: the generic
+Renovation Scope master organized by room, timeline, contractor and team role.
+It links to `cabinetry-proposal.html`, the sendable Whole-Home Cabinetry
+Proposal page for cabinetry, closets, rooms, kitchen and bath, with floor
+plans, room cards, scope checklist and proposal form. Legacy `bid-a.html`,
+`bid-b.html` and `bid-c.html` URLs redirect to the generic pages. Source data
+lives in `docs/bid-scope.json`; edit that file and run
+`npm run build:bid-scope` to regenerate the pages and their assets.
 New product research goes through `node scripts/import-remodeling-products.mjs
 <folder>`, which merges the research JSON files and stores a small webp of each
 product under `docs/remodeling-plan-assets/products/`.
